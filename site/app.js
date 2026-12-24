@@ -198,6 +198,7 @@
   function badge(pass) { return '<span class="badge ' + (pass ? "pass" : "fail") + '">' + (pass ? "PASS" : "FAIL") + '</span>'; }
   function pct(u) { return isFinite(u) ? fmt(u * 100, 1) + "%" : "-"; }
 
+  var CC_LABELS = ["Check", "Basis", "Demand", "Capacity / allowable", "Utilization", "Status"];
   function renderCodeCheck(kind, sys, s, r, u) {
     var code = $("ccCode").value, strength = code !== "SERVICE";
     $("ccFy").disabled = !strength;
@@ -224,7 +225,7 @@
     }
     rows.push(["Deflection", "limit L/" + cc.limit + "; actual " + (isFinite(cc.ratio) ? "L/" + fmt(cc.ratio, 0) : "no deflection"), fmt(r.deflMax, 3) + " " + du, fmt(cc.deflAllow, 3) + " " + du, pct(cc.deflUtil), badge(cc.deflPass)]);
     $("ccTable").innerHTML = '<thead><tr><th>Check</th><th>Basis</th><th>Demand</th><th>Capacity / allowable</th><th>Utilization</th><th>Status</th></tr></thead><tbody>' +
-      rows.map(function (rw) { return "<tr>" + rw.map(function (c, i) { return "<td" + (i === 5 ? ' class="st"' : "") + ">" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody>";
+      rows.map(function (rw) { return "<tr>" + rw.map(function (c, i) { return "<td" + (i === 5 ? ' class="st"' : "") + ' data-label="' + CC_LABELS[i] + '">'+ c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody>";
     var overall;
     if (missing) overall = '<span class="badge na">INCOMPLETE</span> Enter Zx and Aw (or pick a Standard Section Preset) for the strength checks.';
     else overall = badge(cc.allPass) + " " + (cc.allPass ? "All checks satisfied" : "One or more checks not satisfied") + (strength ? "" : " (serviceability only)");
