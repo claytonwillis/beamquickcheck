@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simply Supported Beam Calculator: Reactions, Shear, Moment and Deflection</title>
+<meta name="description" content="Free simply supported beam calculator. Enter span, uniform load, partial uniform load and a point load anywhere to get reactions, shear, bending moment and deflection with diagrams. SI or US units.">
+<link rel="canonical" href="https://claytonwillis.github.io/beamquickcheck/simply-supported-beam-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BeamQuickCheck">
+<meta property="og:title" content="Simply Supported Beam Calculator: Reactions, Shear, Moment and Deflection">
+<meta property="og:description" content="Free simply supported beam calculator. Enter span, uniform load, partial uniform load and a point load anywhere to get reactions, shear, bending moment and deflection with diagrams. SI or US units.">
+<meta property="og:url" content="https://claytonwillis.github.io/beamquickcheck/simply-supported-beam-calculator.html">
+<meta property="og:image" content="https://claytonwillis.github.io/beamquickcheck/img/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Simply Supported Beam Calculator: Reactions, Shear, Moment and Deflection">
+<meta name="twitter:description" content="Free simply supported beam calculator. Enter span, uniform load, partial uniform load and a point load anywhere to get reactions, shear, bending moment and deflection with diagrams. SI or US units.">
+<meta name="twitter:image" content="https://claytonwillis.github.io/beamquickcheck/img/og-preview.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the maximum moment in a simply supported beam with a uniform load?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For a uniform load w over the full span L, the maximum bending moment is wL²/8 and it occurs at midspan. With a point load P at midspan, add PL/4."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the maximum deflection of a simply supported beam?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For a full uniform load, δmax = 5wL⁴/(384EI) at midspan. For a point load P at midspan, δmax = PL³/(48EI). The calculator reports the maximum deflection and the span-to-deflection ratio L/δ."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the reactions for a point load that is not at midspan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take moments about each support: RA = Pb/L and RB = Pa/L, where a is the distance from A to the load and b is the distance from the load to B. Add the reactions from any uniform loads."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I enter a partial uniform load?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Enter the partial load q with its start a and end b measured from the left support. Set q = 0 if there is no partial load."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I switch to US units?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Choose US (kip, ft, ksi, in) in the Units menu. Loads are entered in kip and kip/ft, and deflection is reported in inches."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./">Beam<span>Quick</span>Check</a>
+    <nav><a href="#calculator">Calculator</a><a href="#formulas">Formulas</a><a href="#toolkit">Excel toolkit</a><a href="#faq">FAQ</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">BeamQuickCheck</a> &rsaquo; Simply supported beam calculator</p>
+    <h1>Simply supported beam calculator</h1>
+    <p>Reactions, shear force, bending moment and deflection for a pin-and-roller beam with uniform, partial uniform and point loads. SI or US units. Runs in your browser, nothing to install.</p>
+  </div>
+</section>
+
+<main class="wrap" id="calculator">
+  <nav class="calc-links" aria-label="Beam calculators"><a href="index.html">All beam types</a> <span class="cur" aria-current="page">Simply supported beam</span> <a href="cantilever-beam-calculator.html">Cantilever beam</a> <a href="continuous-beam-calculator.html">Continuous beam</a></nav>
+  <div class="grid">
+    <section class="card inputs">
+      <h2>Inputs</h2>
+      <label>Beam type
+        <select id="kind">
+          <option value="simple" selected>Simply supported (pin + roller)</option>
+          <option value="cantilever">Cantilever (fixed + free end)</option>
+          <option value="twospan">Two equal spans, continuous</option>
+        </select>
+      </label>
+      <label>Units
+        <select id="sys"><option value="SI">SI (kN, m, MPa, mm)</option><option value="US">US (kip, ft, ksi, in)</option></select>
+      </label>
+      <div id="fields"></div>
+      <p class="hint">Downward loads are positive. Diagrams use sagging moment positive.</p>
+    </section>
+
+    <section class="card results">
+      <h2>Results</h2>
+      <div id="cards" class="kpis"></div>
+      <div id="warn" class="warn" hidden></div>
+      <div class="diagram"><h3>Loading and supports</h3><svg id="dLoad" viewBox="0 0 640 150" role="img" aria-label="Beam loading diagram"></svg></div>
+      <div class="diagram"><h3>Shear force V</h3><svg id="dShear" viewBox="0 0 640 190" role="img" aria-label="Shear diagram"></svg></div>
+      <div class="diagram"><h3>Bending moment M</h3><svg id="dMoment" viewBox="0 0 640 190" role="img" aria-label="Bending moment diagram"></svg></div>
+      <div class="diagram"><h3>Deflection (downward positive)</h3><svg id="dDefl" viewBox="0 0 640 190" role="img" aria-label="Deflection diagram"></svg></div>
+    </section>
+  </div>
+
+  <section class="card" id="formulas">
+    <h2>Formulas</h2>
+
+    <p>For a simply supported beam of span <em>L</em>, the standard closed-form results are:</p>
+    <div class="formula"><strong>Uniform load w over the whole span</strong><br>
+      Reactions: R<sub>A</sub> = R<sub>B</sub> = wL / 2<br>
+      Maximum shear: V<sub>max</sub> = wL / 2 (at the supports)<br>
+      Maximum moment: M<sub>max</sub> = wL&sup2; / 8 (at midspan)<br>
+      Maximum deflection: &delta;<sub>max</sub> = 5wL&#8308; / (384 EI) (at midspan)</div>
+    <div class="formula"><strong>Point load P at midspan</strong><br>
+      Reactions: R<sub>A</sub> = R<sub>B</sub> = P / 2<br>
+      Maximum moment: M<sub>max</sub> = PL / 4<br>
+      Maximum deflection: &delta;<sub>max</sub> = PL&sup3; / (48 EI)</div>
+    <div class="formula"><strong>Point load P at distance a from A (b = L &minus; a from B)</strong><br>
+      R<sub>A</sub> = Pb / L, &nbsp; R<sub>B</sub> = Pa / L<br>
+      Maximum moment: M<sub>max</sub> = Pab / L (under the load)<br>
+      Maximum deflection: &delta;<sub>max</sub> = Pb (L&sup2; &minus; b&sup2;)<sup>1.5</sup> / (9&radic;3 L EI), at x = &radic;((L&sup2; &minus; b&sup2;) / 3) from A when a &lt; b</div>
+    <p>When loads act together, reactions and moments add by superposition. The calculator does not rely on these formulas: it builds a finite-element model of the beam from your inputs, so it also handles a partial uniform load q between a and b and a point load at any position, and it draws the full shear, moment and deflection diagrams.</p>
+  </section>
+
+  <section class="card" id="example">
+    <h2>Worked example</h2>
+
+    <p>The calculator opens with this example: span L = 6 m, uniform load w = 10 kN/m over the whole span, and a point load P = 20 kN at midspan (d = 3 m). E = 200,000 MPa and I = 500 &times; 10&#8310; mm&#8308;, so EI = 100,000 kN&middot;m&sup2;.</p>
+    <ol class="steps">
+      <li>Reactions: R<sub>A</sub> = R<sub>B</sub> = wL/2 + P/2 = 10 &times; 6 / 2 + 20 / 2 = 30 + 10 = <strong>40 kN</strong>.</li>
+      <li>Maximum shear: V<sub>max</sub> = <strong>40 kN</strong> at each support.</li>
+      <li>Maximum moment at midspan: M<sub>max</sub> = wL&sup2;/8 + PL/4 = 10 &times; 36 / 8 + 20 &times; 6 / 4 = 45 + 30 = <strong>75 kN&middot;m</strong>.</li>
+      <li>Midspan deflection: &delta; = 5wL&#8308;/(384EI) + PL&sup3;/(48EI) = 1.688 mm + 0.900 mm = <strong>2.588 mm</strong>, which is L/2,319.</li>
+    </ol>
+    <table class="ex"><thead><tr><th>Result</th><th>Hand calculation</th><th>Calculator</th></tr></thead><tbody>
+      <tr><td>R<sub>A</sub> = R<sub>B</sub></td><td>40 kN</td><td>40 kN</td></tr>
+      <tr><td>M<sub>max</sub></td><td>75 kN&middot;m</td><td>75 kN&middot;m</td></tr>
+      <tr><td>&delta;<sub>max</sub></td><td>2.588 mm</td><td>2.588 mm</td></tr>
+    </tbody></table>
+    <p>Try moving the point load: set d = 2 m. Then R<sub>A</sub> = Pb/L = 20 &times; 4 / 6 = 13.33 kN and R<sub>B</sub> = 6.67 kN from the point load alone (plus 30 kN each from the uniform load).</p>
+  </section>
+
+  <section class="card" id="toolkit">
+    <div class="split">
+      <div>
+        <h2>Prefer Excel? Get the Beam Quick-Check Toolkit</h2>
+        <p>The same analysis in a transparent spreadsheet you can keep, print and adapt: every formula is visible.</p>
+        <ul class="feat">
+          <li>Simply supported beam: full UDL, partial UDL and point load anywhere</li>
+          <li>Cantilever and two-span continuous beam (including pattern loading)</li>
+          <li>Section properties for rectangles, circles, I-shapes and hollow boxes</li>
+          <li>Allowable-stress and deflection-limit checks with PASS/FAIL</li>
+          <li>ASCE 7 LRFD and NBC 2020 load combinations</li>
+          <li>SI / US unit switch and automatic diagrams</li>
+        </ul>
+        <p class="cta">
+          <a class="btn" id="buyBtn" href="#toolkit" data-checkout="">Get the full toolkit</a>
+          <a class="btn ghost" href="downloads/Beam-Quick-Check-Lite-FREE.xlsx" download>Download the free Lite sample</a>
+        </p>
+        <p class="hint" id="buyNote">Checkout link coming soon. The free Lite sample includes the simply supported beam sheet.</p>
+      </div>
+      <div class="preview"><img src="img/preview-simple-beam.png" alt="Simple Beam sheet of the Beam Quick-Check Toolkit showing inputs, results and diagrams" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="card" id="faq">
+    <h2>FAQ</h2>
+    <h3>What is the maximum moment in a simply supported beam with a uniform load?</h3>
+    <p>For a uniform load w over the full span L, the maximum bending moment is wL&sup2;/8 and it occurs at midspan. With a point load P at midspan, add PL/4.</p>
+    <h3>What is the maximum deflection of a simply supported beam?</h3>
+    <p>For a full uniform load, &delta;max = 5wL&#8308;/(384EI) at midspan. For a point load P at midspan, &delta;max = PL&sup3;/(48EI). The calculator reports the maximum deflection and the span-to-deflection ratio L/&delta;.</p>
+    <h3>How do I find the reactions for a point load that is not at midspan?</h3>
+    <p>Take moments about each support: RA = Pb/L and RB = Pa/L, where a is the distance from A to the load and b is the distance from the load to B. Add the reactions from any uniform loads.</p>
+    <h3>Can I enter a partial uniform load?</h3>
+    <p>Yes. Enter the partial load q with its start a and end b measured from the left support. Set q = 0 if there is no partial load.</p>
+    <h3>Can I switch to US units?</h3>
+    <p>Yes. Choose US (kip, ft, ksi, in) in the Units menu. Loads are entered in kip and kip/ft, and deflection is reported in inches.</p>
+    <h3>Can I use the results for real designs?</h3>
+    <p>No. These are preliminary checks for learning and estimation. They assume linear-elastic behaviour, prismatic members and ideal supports, and they do not check lateral-torsional buckling, shear deformation or code resistance factors. Have a licensed professional engineer verify any real project.</p>
+  </section>
+
+  <section class="card" id="more">
+    <h2>More beam calculators</h2>
+    <nav class="calc-links" aria-label="Beam calculators"><a href="index.html">All beam types</a> <span class="cur" aria-current="page">Simply supported beam</span> <a href="cantilever-beam-calculator.html">Cantilever beam</a> <a href="continuous-beam-calculator.html">Continuous beam</a></nav>
+  </section>
+</main>
+
+<footer class="wrap"><p>BeamQuickCheck &middot; Free beam calculator &middot; For education and preliminary checks only.</p></footer>
+
+<script src="beam.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

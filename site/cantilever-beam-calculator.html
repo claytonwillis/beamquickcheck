@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantilever Beam Calculator: Fixed-End Moment, Shear and Tip Deflection</title>
+<meta name="description" content="Free cantilever beam calculator. Enter length, uniform load and a point load at the free end to get the fixed-end reaction and moment, shear, bending moment and tip deflection with diagrams. SI or US units.">
+<link rel="canonical" href="https://claytonwillis.github.io/beamquickcheck/cantilever-beam-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BeamQuickCheck">
+<meta property="og:title" content="Cantilever Beam Calculator: Fixed-End Moment, Shear and Tip Deflection">
+<meta property="og:description" content="Free cantilever beam calculator. Enter length, uniform load and a point load at the free end to get the fixed-end reaction and moment, shear, bending moment and tip deflection with diagrams. SI or US units.">
+<meta property="og:url" content="https://claytonwillis.github.io/beamquickcheck/cantilever-beam-calculator.html">
+<meta property="og:image" content="https://claytonwillis.github.io/beamquickcheck/img/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cantilever Beam Calculator: Fixed-End Moment, Shear and Tip Deflection">
+<meta name="twitter:description" content="Free cantilever beam calculator. Enter length, uniform load and a point load at the free end to get the fixed-end reaction and moment, shear, bending moment and tip deflection with diagrams. SI or US units.">
+<meta name="twitter:image" content="https://claytonwillis.github.io/beamquickcheck/img/og-preview.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the maximum deflection of a cantilever beam?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The maximum deflection is at the free end. It is wL⁴/(8EI) for a uniform load w over the whole length, and PL³/(3EI) for a point load P at the free end. When both act, add the two."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is the maximum moment in a cantilever?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At the fixed end. It equals wL²/2 for a full uniform load and PL for an end point load, and it causes tension in the top fibre (hogging)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is the cantilever moment shown as negative?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The calculator treats sagging moment as positive. A cantilever bends with tension on top, so its moment is negative."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does cantilever deflection compare with a simply supported beam?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For the same span, load and stiffness, a cantilever deflects much more. A uniform load gives wL⁴/(8EI) on a cantilever versus 5wL⁴/(384EI) on a simply supported beam, about 9.6 times as much."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use US units?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Choose US (kip, ft, ksi, in) in the Units menu; tip deflection is reported in inches."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./">Beam<span>Quick</span>Check</a>
+    <nav><a href="#calculator">Calculator</a><a href="#formulas">Formulas</a><a href="#toolkit">Excel toolkit</a><a href="#faq">FAQ</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">BeamQuickCheck</a> &rsaquo; Cantilever beam calculator</p>
+    <h1>Cantilever beam calculator</h1>
+    <p>Fixed-end reaction and moment, shear, bending moment and tip deflection for a cantilever with uniform load and an end point load. SI or US units. Runs in your browser, nothing to install.</p>
+  </div>
+</section>
+
+<main class="wrap" id="calculator">
+  <nav class="calc-links" aria-label="Beam calculators"><a href="index.html">All beam types</a> <a href="simply-supported-beam-calculator.html">Simply supported beam</a> <span class="cur" aria-current="page">Cantilever beam</span> <a href="continuous-beam-calculator.html">Continuous beam</a></nav>
+  <div class="grid">
+    <section class="card inputs">
+      <h2>Inputs</h2>
+      <label>Beam type
+        <select id="kind">
+          <option value="simple">Simply supported (pin + roller)</option>
+          <option value="cantilever" selected>Cantilever (fixed + free end)</option>
+          <option value="twospan">Two equal spans, continuous</option>
+        </select>
+      </label>
+      <label>Units
+        <select id="sys"><option value="SI">SI (kN, m, MPa, mm)</option><option value="US">US (kip, ft, ksi, in)</option></select>
+      </label>
+      <div id="fields"></div>
+      <p class="hint">Downward loads are positive. Diagrams use sagging moment positive.</p>
+    </section>
+
+    <section class="card results">
+      <h2>Results</h2>
+      <div id="cards" class="kpis"></div>
+      <div id="warn" class="warn" hidden></div>
+      <div class="diagram"><h3>Loading and supports</h3><svg id="dLoad" viewBox="0 0 640 150" role="img" aria-label="Beam loading diagram"></svg></div>
+      <div class="diagram"><h3>Shear force V</h3><svg id="dShear" viewBox="0 0 640 190" role="img" aria-label="Shear diagram"></svg></div>
+      <div class="diagram"><h3>Bending moment M</h3><svg id="dMoment" viewBox="0 0 640 190" role="img" aria-label="Bending moment diagram"></svg></div>
+      <div class="diagram"><h3>Deflection (downward positive)</h3><svg id="dDefl" viewBox="0 0 640 190" role="img" aria-label="Deflection diagram"></svg></div>
+    </section>
+  </div>
+
+  <section class="card" id="formulas">
+    <h2>Formulas</h2>
+
+    <p>For a cantilever of length <em>L</em> fixed at the left end and free at the right end:</p>
+    <div class="formula"><strong>Uniform load w over the whole length</strong><br>
+      Fixed-end reaction: R = wL<br>
+      Fixed-end moment: M = &minus;wL&sup2; / 2 (hogging)<br>
+      Tip deflection: &delta;<sub>tip</sub> = wL&#8308; / (8 EI)</div>
+    <div class="formula"><strong>Point load P at the free end</strong><br>
+      Fixed-end reaction: R = P<br>
+      Fixed-end moment: M = &minus;PL<br>
+      Tip deflection: &delta;<sub>tip</sub> = PL&sup3; / (3 EI)</div>
+    <div class="formula"><strong>Both loads together</strong><br>
+      R = wL + P, &nbsp; M = &minus;(wL&sup2; / 2 + PL), &nbsp; &delta;<sub>tip</sub> = wL&#8308; / (8 EI) + PL&sup3; / (3 EI)</div>
+    <p>The largest moment and shear are at the fixed end, and the largest deflection is at the free end. The calculator uses the sign convention that sagging moment is positive, so the cantilever moment is shown as negative.</p>
+  </section>
+
+  <section class="card" id="example">
+    <h2>Worked example</h2>
+
+    <p>The calculator opens with this example: cantilever length L = 2.5 m, uniform load w = 8 kN/m, point load P = 5 kN at the free end, E = 200,000 MPa and I = 80 &times; 10&#8310; mm&#8308;, so EI = 16,000 kN&middot;m&sup2;.</p>
+    <ol class="steps">
+      <li>Fixed-end reaction: R = wL + P = 8 &times; 2.5 + 5 = 20 + 5 = <strong>25 kN</strong>.</li>
+      <li>Fixed-end moment: M = &minus;(wL&sup2;/2 + PL) = &minus;(8 &times; 6.25 / 2 + 5 &times; 2.5) = &minus;(25 + 12.5) = <strong>&minus;37.5 kN&middot;m</strong>.</li>
+      <li>Tip deflection: &delta; = wL&#8308;/(8EI) + PL&sup3;/(3EI) = 2.441 mm + 1.628 mm = <strong>4.069 mm</strong>, which is L/614.</li>
+    </ol>
+    <table class="ex"><thead><tr><th>Result</th><th>Hand calculation</th><th>Calculator</th></tr></thead><tbody>
+      <tr><td>Fixed-end reaction</td><td>25 kN</td><td>25 kN</td></tr>
+      <tr><td>Fixed-end moment</td><td>&minus;37.5 kN&middot;m</td><td>&minus;37.5 kN&middot;m</td></tr>
+      <tr><td>Tip deflection</td><td>4.069 mm</td><td>4.069 mm</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="card" id="toolkit">
+    <div class="split">
+      <div>
+        <h2>Prefer Excel? Get the Beam Quick-Check Toolkit</h2>
+        <p>The same analysis in a transparent spreadsheet you can keep, print and adapt: every formula is visible.</p>
+        <ul class="feat">
+          <li>Simply supported beam: full UDL, partial UDL and point load anywhere</li>
+          <li>Cantilever and two-span continuous beam (including pattern loading)</li>
+          <li>Section properties for rectangles, circles, I-shapes and hollow boxes</li>
+          <li>Allowable-stress and deflection-limit checks with PASS/FAIL</li>
+          <li>ASCE 7 LRFD and NBC 2020 load combinations</li>
+          <li>SI / US unit switch and automatic diagrams</li>
+        </ul>
+        <p class="cta">
+          <a class="btn" id="buyBtn" href="#toolkit" data-checkout="">Get the full toolkit</a>
+          <a class="btn ghost" href="downloads/Beam-Quick-Check-Lite-FREE.xlsx" download>Download the free Lite sample</a>
+        </p>
+        <p class="hint" id="buyNote">Checkout link coming soon. The free Lite sample includes the simply supported beam sheet.</p>
+      </div>
+      <div class="preview"><img src="img/preview-simple-beam.png" alt="Simple Beam sheet of the Beam Quick-Check Toolkit showing inputs, results and diagrams" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="card" id="faq">
+    <h2>FAQ</h2>
+    <h3>What is the maximum deflection of a cantilever beam?</h3>
+    <p>The maximum deflection is at the free end. It is wL&#8308;/(8EI) for a uniform load w over the whole length, and PL&sup3;/(3EI) for a point load P at the free end. When both act, add the two.</p>
+    <h3>Where is the maximum moment in a cantilever?</h3>
+    <p>At the fixed end. It equals wL&sup2;/2 for a full uniform load and PL for an end point load, and it causes tension in the top fibre (hogging).</p>
+    <h3>Why is the cantilever moment shown as negative?</h3>
+    <p>The calculator treats sagging moment as positive. A cantilever bends with tension on top, so its moment is negative.</p>
+    <h3>How does cantilever deflection compare with a simply supported beam?</h3>
+    <p>For the same span, load and stiffness, a cantilever deflects much more. A uniform load gives wL&#8308;/(8EI) on a cantilever versus 5wL&#8308;/(384EI) on a simply supported beam, about 9.6 times as much.</p>
+    <h3>Can I use US units?</h3>
+    <p>Yes. Choose US (kip, ft, ksi, in) in the Units menu; tip deflection is reported in inches.</p>
+    <h3>Can I use the results for real designs?</h3>
+    <p>No. These are preliminary checks for learning and estimation. They assume linear-elastic behaviour, prismatic members and ideal supports, and they do not check lateral-torsional buckling, shear deformation or code resistance factors. Have a licensed professional engineer verify any real project.</p>
+  </section>
+
+  <section class="card" id="more">
+    <h2>More beam calculators</h2>
+    <nav class="calc-links" aria-label="Beam calculators"><a href="index.html">All beam types</a> <a href="simply-supported-beam-calculator.html">Simply supported beam</a> <span class="cur" aria-current="page">Cantilever beam</span> <a href="continuous-beam-calculator.html">Continuous beam</a></nav>
+  </section>
+</main>
+
+<footer class="wrap"><p>BeamQuickCheck &middot; Free beam calculator &middot; For education and preliminary checks only.</p></footer>
+
+<script src="beam.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Beam Calculator: Reactions, Shear, Moment and Deflection Diagrams</title>
+<meta name="description" content="Free online beam calculator for simply supported, cantilever and two-span continuous beams. Get reactions, shear, bending moment and deflection with live diagrams, in SI or US units.">
+<link rel="canonical" href="https://claytonwillis.github.io/beamquickcheck/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BeamQuickCheck">
+<meta property="og:title" content="Free Beam Calculator: Reactions, Shear, Moment and Deflection Diagrams">
+<meta property="og:description" content="Free online beam calculator for simply supported, cantilever and two-span continuous beams. Get reactions, shear, bending moment and deflection with live diagrams, in SI or US units.">
+<meta property="og:url" content="https://claytonwillis.github.io/beamquickcheck/">
+<meta property="og:image" content="https://claytonwillis.github.io/beamquickcheck/img/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Beam Calculator: Reactions, Shear, Moment and Deflection Diagrams">
+<meta name="twitter:description" content="Free online beam calculator for simply supported, cantilever and two-span continuous beams. Get reactions, shear, bending moment and deflection with live diagrams, in SI or US units.">
+<meta name="twitter:image" content="https://claytonwillis.github.io/beamquickcheck/img/og-preview.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./">Beam<span>Quick</span>Check</a>
+    <nav><a href="#calculator">Calculator</a><a href="#toolkit">Excel toolkit</a><a href="#faq">FAQ</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Free beam calculator with shear, moment and deflection diagrams</h1>
+    <p>Simply supported, cantilever and two-span continuous beams. SI or US units. Runs in your browser, nothing to install.</p>
+  </div>
+</section>
+
+<main class="wrap" id="calculator">
+  <nav class="calc-links" aria-label="Beam calculators"><span class="cur" aria-current="page">All beam types</span> <a href="simply-supported-beam-calculator.html">Simply supported beam</a> <a href="cantilever-beam-calculator.html">Cantilever beam</a> <a href="continuous-beam-calculator.html">Continuous beam</a></nav>
+  <div class="grid">
+    <section class="card inputs">
+      <h2>Inputs</h2>
+      <label>Beam type
+        <select id="kind">
+          <option value="simple">Simply supported (pin + roller)</option>
+          <option value="cantilever">Cantilever (fixed + free end)</option>
+          <option value="twospan">Two equal spans, continuous</option>
+        </select>
+      </label>
+      <label>Units
+        <select id="sys"><option value="SI">SI (kN, m, MPa, mm)</option><option value="US">US (kip, ft, ksi, in)</option></select>
+      </label>
+      <div id="fields"></div>
+      <p class="hint">Downward loads are positive. Diagrams use sagging moment positive.</p>
+    </section>
+
+    <section class="card results">
+      <h2>Results</h2>
+      <div id="cards" class="kpis"></div>
+      <div id="warn" class="warn" hidden></div>
+      <div class="diagram"><h3>Loading and supports</h3><svg id="dLoad" viewBox="0 0 640 150" role="img" aria-label="Beam loading diagram"></svg></div>
+      <div class="diagram"><h3>Shear force V</h3><svg id="dShear" viewBox="0 0 640 190" role="img" aria-label="Shear diagram"></svg></div>
+      <div class="diagram"><h3>Bending moment M</h3><svg id="dMoment" viewBox="0 0 640 190" role="img" aria-label="Bending moment diagram"></svg></div>
+      <div class="diagram"><h3>Deflection (downward positive)</h3><svg id="dDefl" viewBox="0 0 640 190" role="img" aria-label="Deflection diagram"></svg></div>
+    </section>
+  </div>
+
+  <section class="card" id="toolkit">
+    <div class="split">
+      <div>
+        <h2>Prefer Excel? Get the Beam Quick-Check Toolkit</h2>
+        <p>The same analysis in a transparent spreadsheet you can keep, print and adapt: every formula is visible.</p>
+        <ul class="feat">
+          <li>Simply supported beam: full UDL, partial UDL and point load anywhere</li>
+          <li>Cantilever and two-span continuous beam (including pattern loading)</li>
+          <li>Section properties for rectangles, circles, I-shapes and hollow boxes</li>
+          <li>Allowable-stress and deflection-limit checks with PASS/FAIL</li>
+          <li>ASCE 7 LRFD and NBC 2020 load combinations</li>
+          <li>SI / US unit switch and automatic diagrams</li>
+        </ul>
+        <p class="cta">
+          <a class="btn" id="buyBtn" href="#toolkit" data-checkout="">Get the full toolkit</a>
+          <a class="btn ghost" href="downloads/Beam-Quick-Check-Lite-FREE.xlsx" download>Download the free Lite sample</a>
+        </p>
+        <p class="hint" id="buyNote">Checkout link coming soon. The free Lite sample includes the simply supported beam sheet.</p>
+      </div>
+      <div class="preview"><img src="img/preview-simple-beam.png" alt="Simple Beam sheet of the Beam Quick-Check Toolkit showing inputs, results and diagrams" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="card" id="faq">
+    <h2>FAQ</h2>
+    <h3>What sign convention is used?</h3>
+    <p>Downward loads and downward deflections are positive. Bending moment is positive when it causes sagging (tension on the bottom fibre), so cantilever and interior-support moments appear negative.</p>
+    <h3>How is deflection computed?</h3>
+    <p>The calculator builds a finite-element model of the beam (Euler-Bernoulli beam elements) using the E and I you enter, so it handles partial uniform loads and point loads at any position.</p>
+    <h3>Can I use the results for real designs?</h3>
+    <p>No. These are preliminary checks for learning and estimation. They assume linear-elastic behaviour, prismatic members and ideal supports, and they do not check lateral-torsional buckling, shear deformation or code resistance factors. Have a licensed professional engineer verify any real project.</p>
+  </section>
+</main>
+
+<footer class="wrap"><p>BeamQuickCheck · Free beam calculator · For education and preliminary checks only.</p><p><a href="simply-supported-beam-calculator.html">Simply supported beam calculator</a> · <a href="cantilever-beam-calculator.html">Cantilever beam calculator</a> · <a href="continuous-beam-calculator.html">Continuous beam calculator</a></p></footer>
+
+<script src="beam.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

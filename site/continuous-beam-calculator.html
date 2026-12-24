@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuous Beam Calculator: Two-Span Beam Reactions and Moments</title>
+<meta name="description" content="Free continuous beam calculator for two equal spans. Enter the uniform load on each span (including pattern loading) to get the three reactions, negative moment over the interior support, sagging moments and deflection.">
+<link rel="canonical" href="https://claytonwillis.github.io/beamquickcheck/continuous-beam-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BeamQuickCheck">
+<meta property="og:title" content="Continuous Beam Calculator: Two-Span Beam Reactions and Moments">
+<meta property="og:description" content="Free continuous beam calculator for two equal spans. Enter the uniform load on each span (including pattern loading) to get the three reactions, negative moment over the interior support, sagging moments and deflection.">
+<meta property="og:url" content="https://claytonwillis.github.io/beamquickcheck/continuous-beam-calculator.html">
+<meta property="og:image" content="https://claytonwillis.github.io/beamquickcheck/img/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Continuous Beam Calculator: Two-Span Beam Reactions and Moments">
+<meta name="twitter:description" content="Free continuous beam calculator for two equal spans. Enter the uniform load on each span (including pattern loading) to get the three reactions, negative moment over the interior support, sagging moments and deflection.">
+<meta name="twitter:image" content="https://claytonwillis.github.io/beamquickcheck/img/og-preview.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the moment over the interior support of a two-span continuous beam?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With equal spans L and the same uniform load w on both spans, the moment over the interior support is −wL²/8. If only one span is loaded, it is −wL²/16."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are the reactions of a two-span continuous beam with uniform load?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For equal spans and equal uniform load, each end reaction is 3wL/8 and the interior reaction is 10wL/8 = 1.25wL."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why can an end reaction be negative (uplift)?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "When only one span is loaded, the loaded span deflects and tends to lift the far end of the unloaded span. The far support must hold the beam down, so its reaction acts downward."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is pattern loading?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pattern loading means placing live load on some spans and not others to find the worst effects. For two spans, loading one span only gives the maximum sagging moment, and loading both gives the maximum negative moment at the interior support."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this calculator handle unequal spans?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It covers two equal spans with a uniform load on each. For unequal spans or other load types, use a general frame analysis."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./">Beam<span>Quick</span>Check</a>
+    <nav><a href="#calculator">Calculator</a><a href="#formulas">Formulas</a><a href="#toolkit">Excel toolkit</a><a href="#faq">FAQ</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">BeamQuickCheck</a> &rsaquo; Continuous beam calculator</p>
+    <h1>Continuous beam calculator (two equal spans)</h1>
+    <p>Reactions, negative moment over the interior support, sagging moments and deflection for a continuous beam with two equal spans. SI or US units. Runs in your browser, nothing to install.</p>
+  </div>
+</section>
+
+<main class="wrap" id="calculator">
+  <nav class="calc-links" aria-label="Beam calculators"><a href="index.html">All beam types</a> <a href="simply-supported-beam-calculator.html">Simply supported beam</a> <a href="cantilever-beam-calculator.html">Cantilever beam</a> <span class="cur" aria-current="page">Continuous beam</span></nav>
+  <div class="grid">
+    <section class="card inputs">
+      <h2>Inputs</h2>
+      <label>Beam type
+        <select id="kind">
+          <option value="simple">Simply supported (pin + roller)</option>
+          <option value="cantilever">Cantilever (fixed + free end)</option>
+          <option value="twospan" selected>Two equal spans, continuous</option>
+        </select>
+      </label>
+      <label>Units
+        <select id="sys"><option value="SI">SI (kN, m, MPa, mm)</option><option value="US">US (kip, ft, ksi, in)</option></select>
+      </label>
+      <div id="fields"></div>
+      <p class="hint">Downward loads are positive. Diagrams use sagging moment positive.</p>
+    </section>
+
+    <section class="card results">
+      <h2>Results</h2>
+      <div id="cards" class="kpis"></div>
+      <div id="warn" class="warn" hidden></div>
+      <div class="diagram"><h3>Loading and supports</h3><svg id="dLoad" viewBox="0 0 640 150" role="img" aria-label="Beam loading diagram"></svg></div>
+      <div class="diagram"><h3>Shear force V</h3><svg id="dShear" viewBox="0 0 640 190" role="img" aria-label="Shear diagram"></svg></div>
+      <div class="diagram"><h3>Bending moment M</h3><svg id="dMoment" viewBox="0 0 640 190" role="img" aria-label="Bending moment diagram"></svg></div>
+      <div class="diagram"><h3>Deflection (downward positive)</h3><svg id="dDefl" viewBox="0 0 640 190" role="img" aria-label="Deflection diagram"></svg></div>
+    </section>
+  </div>
+
+  <section class="card" id="formulas">
+    <h2>Formulas</h2>
+
+    <p>A continuous beam over two equal spans <em>L</em> has three supports (A, B, C) and is statically indeterminate. With the same uniform load <em>w</em> on both spans, the three-moment equation gives:</p>
+    <div class="formula"><strong>Equal uniform load w on both spans</strong><br>
+      End reactions: R<sub>A</sub> = R<sub>C</sub> = 3wL / 8<br>
+      Interior reaction: R<sub>B</sub> = 10wL / 8 = 1.25 wL<br>
+      Moment over the interior support: M<sub>B</sub> = &minus;wL&sup2; / 8<br>
+      Maximum sagging moment in each span: M = 9wL&sup2; / 128, at 3L/8 from the end support<br>
+      Maximum deflection in each span: &delta;<sub>max</sub> &asymp; wL&#8308; / 185 EI</div>
+    <div class="formula"><strong>Pattern loading: w on span 1 only (span 2 unloaded)</strong><br>
+      M<sub>B</sub> = &minus;wL&sup2; / 16<br>
+      R<sub>A</sub> = 7wL / 16, &nbsp; R<sub>B</sub> = 5wL / 8, &nbsp; R<sub>C</sub> = &minus;wL / 16 (uplift at the far support)</div>
+    <p>Pattern loading matters for design: loading only one span gives the largest sagging moment in that span, while loading both spans gives the largest negative moment over the interior support. Enter different values for w1 and w2 to see both cases.</p>
+  </section>
+
+  <section class="card" id="example">
+    <h2>Worked example</h2>
+
+    <p>The calculator opens with this example: two equal spans of L = 5 m, w1 = w2 = 12 kN/m, E = 200,000 MPa and I = 400 &times; 10&#8310; mm&#8308;, so EI = 80,000 kN&middot;m&sup2;.</p>
+    <ol class="steps">
+      <li>End reactions: R<sub>A</sub> = R<sub>C</sub> = 3wL/8 = 3 &times; 12 &times; 5 / 8 = <strong>22.5 kN</strong>.</li>
+      <li>Interior reaction: R<sub>B</sub> = 10wL/8 = 10 &times; 12 &times; 5 / 8 = <strong>75 kN</strong>.</li>
+      <li>Interior support moment: M<sub>B</sub> = &minus;wL&sup2;/8 = &minus;12 &times; 25 / 8 = <strong>&minus;37.5 kN&middot;m</strong>.</li>
+      <li>Maximum sagging moment: 9wL&sup2;/128 = 9 &times; 12 &times; 25 / 128 = <strong>21.09 kN&middot;m</strong>.</li>
+      <li>Maximum deflection: &asymp; wL&#8308;/(185EI) &asymp; <strong>0.508 mm</strong>.</li>
+    </ol>
+    <table class="ex"><thead><tr><th>Result</th><th>Hand calculation</th><th>Calculator</th></tr></thead><tbody>
+      <tr><td>R<sub>A</sub>, R<sub>C</sub></td><td>22.5 kN</td><td>22.5 kN</td></tr>
+      <tr><td>R<sub>B</sub></td><td>75 kN</td><td>75 kN</td></tr>
+      <tr><td>M<sub>B</sub></td><td>&minus;37.5 kN&middot;m</td><td>&minus;37.5 kN&middot;m</td></tr>
+      <tr><td>Max sagging M</td><td>21.09 kN&middot;m</td><td>21.09 kN&middot;m</td></tr>
+    </tbody></table>
+    <p>Now set w2 = 0 for pattern loading: M<sub>B</sub> = &minus;wL&sup2;/16 = &minus;18.75 kN&middot;m, R<sub>A</sub> = 7wL/16 = 26.25 kN and R<sub>C</sub> = &minus;wL/16 = &minus;3.75 kN.</p>
+  </section>
+
+  <section class="card" id="toolkit">
+    <div class="split">
+      <div>
+        <h2>Prefer Excel? Get the Beam Quick-Check Toolkit</h2>
+        <p>The same analysis in a transparent spreadsheet you can keep, print and adapt: every formula is visible.</p>
+        <ul class="feat">
+          <li>Simply supported beam: full UDL, partial UDL and point load anywhere</li>
+          <li>Cantilever and two-span continuous beam (including pattern loading)</li>
+          <li>Section properties for rectangles, circles, I-shapes and hollow boxes</li>
+          <li>Allowable-stress and deflection-limit checks with PASS/FAIL</li>
+          <li>ASCE 7 LRFD and NBC 2020 load combinations</li>
+          <li>SI / US unit switch and automatic diagrams</li>
+        </ul>
+        <p class="cta">
+          <a class="btn" id="buyBtn" href="#toolkit" data-checkout="">Get the full toolkit</a>
+          <a class="btn ghost" href="downloads/Beam-Quick-Check-Lite-FREE.xlsx" download>Download the free Lite sample</a>
+        </p>
+        <p class="hint" id="buyNote">Checkout link coming soon. The free Lite sample includes the simply supported beam sheet.</p>
+      </div>
+      <div class="preview"><img src="img/preview-simple-beam.png" alt="Simple Beam sheet of the Beam Quick-Check Toolkit showing inputs, results and diagrams" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="card" id="faq">
+    <h2>FAQ</h2>
+    <h3>What is the moment over the interior support of a two-span continuous beam?</h3>
+    <p>With equal spans L and the same uniform load w on both spans, the moment over the interior support is &minus;wL&sup2;/8. If only one span is loaded, it is &minus;wL&sup2;/16.</p>
+    <h3>What are the reactions of a two-span continuous beam with uniform load?</h3>
+    <p>For equal spans and equal uniform load, each end reaction is 3wL/8 and the interior reaction is 10wL/8 = 1.25wL.</p>
+    <h3>Why can an end reaction be negative (uplift)?</h3>
+    <p>When only one span is loaded, the loaded span deflects and tends to lift the far end of the unloaded span. The far support must hold the beam down, so its reaction acts downward.</p>
+    <h3>What is pattern loading?</h3>
+    <p>Pattern loading means placing live load on some spans and not others to find the worst effects. For two spans, loading one span only gives the maximum sagging moment, and loading both gives the maximum negative moment at the interior support.</p>
+    <h3>Does this calculator handle unequal spans?</h3>
+    <p>No. It covers two equal spans with a uniform load on each. For unequal spans or other load types, use a general frame analysis.</p>
+    <h3>Can I use the results for real designs?</h3>
+    <p>No. These are preliminary checks for learning and estimation. They assume linear-elastic behaviour, prismatic members and ideal supports, and they do not check lateral-torsional buckling, shear deformation or code resistance factors. Have a licensed professional engineer verify any real project.</p>
+  </section>
+
+  <section class="card" id="more">
+    <h2>More beam calculators</h2>
+    <nav class="calc-links" aria-label="Beam calculators"><a href="index.html">All beam types</a> <a href="simply-supported-beam-calculator.html">Simply supported beam</a> <a href="cantilever-beam-calculator.html">Cantilever beam</a> <span class="cur" aria-current="page">Continuous beam</span></nav>
+  </section>
+</main>
+
+<footer class="wrap"><p>BeamQuickCheck &middot; Free beam calculator &middot; For education and preliminary checks only.</p></footer>
+
+<script src="beam.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
