@@ -1,6 +1,10 @@
 # BeamQuickCheck
 
-**Live site:** https://beamquickcheck.surge.sh/
+**Live site:** https://beamquickcheck.flinger.app/ (Google-indexable; canonical host)
+
+**Mirror:** https://beamquickcheck.surge.sh/ (same site; *.surge.sh serves Disallow: / to search engines)
+
+**Full Excel toolkit (US$14):** https://payhip.com/b/hG8ZF
 
 BeamQuickCheck is a free online beam calculator for structural and civil engineering students and junior engineers. It computes support reactions, shear force, bending moment and deflection, and draws the loading, shear, moment and deflection diagrams, in SI or US units.
 

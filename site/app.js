@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var CHECKOUT_URL = ""; // set to the live checkout link (Polar / Payhip) once the store account exists
+  var CHECKOUT_URL = "https://payhip.com/b/hG8ZF"; // live Payhip checkout (PayPal connected 2026-12-24)
   var kindSel = $("kind"), sysSel = $("sys"), fields = $("fields");
   var state = {
     simple: { L: 6, w: 10, q: 0, a: 2, b: 4, P: 20, d: 3, E: 200000, I: 500000000 },
@@ -411,7 +411,7 @@
     if (preset.cat !== "custom" && preset.name) applyPreset(preset.name, false);
     syncSectionInputs(); compute();
   });
-  if (CHECKOUT_URL) { $("buyBtn").href = CHECKOUT_URL; $("buyNote").textContent = "Secure checkout. Instant download after purchase."; }
+  if (CHECKOUT_URL) { var b = $("buyBtn"); b.href = CHECKOUT_URL; b.target = "_blank"; b.rel = "noopener"; $("buyNote").textContent = "Secure checkout via Payhip (PayPal or card). Instant download after purchase."; }
   renderFields(); compute();
   window.__bqcCompute = compute;
 })();

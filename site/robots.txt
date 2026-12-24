@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://beamquickcheck.surge.sh/sitemap.xml
+Sitemap: https://beamquickcheck.flinger.app/sitemap.xml
