@@ -37,6 +37,16 @@
 </section>
 
 <main class="wrap" id="calculator">
+  <section class="card sheet-head" id="sheetHead" aria-label="Calc sheet header">
+    <div class="sh-title"><strong>Calc sheet header</strong> <span class="hint">(optional: appears on the printed / PDF calc sheet)</span></div>
+    <div class="sh-fields">
+      <label>Project <input type="text" id="hProject" placeholder="e.g. Garage beam" autocomplete="off"></label>
+      <label>Beam ID <input type="text" id="hBeam" placeholder="e.g. B-1" autocomplete="off"></label>
+      <label>Designer <input type="text" id="hDesigner" placeholder="e.g. initials" autocomplete="off"></label>
+      <label>Date <input type="text" id="hDate" autocomplete="off"></label>
+      <button type="button" class="btn print-btn" id="printBtn">Print / Save PDF Calc Sheet</button>
+    </div>
+  </section>
   <nav class="calc-links" aria-label="Beam calculators"><span class="cur" aria-current="page">All beam types</span> <a href="simply-supported-beam-calculator.html">Simply supported beam</a> <a href="cantilever-beam-calculator.html">Cantilever beam</a> <a href="continuous-beam-calculator.html">Continuous beam</a></nav>
   <div class="grid">
     <section class="card inputs">
@@ -52,6 +62,19 @@
         <select id="sys"><option value="SI">SI (kN, m, MPa, mm)</option><option value="US">US (kip, ft, ksi, in)</option></select>
       </label>
       <div id="fields"></div>
+      <div class="preset" id="presetBox">
+        <label for="presetCat">Standard Section Preset <span class="new">v1.1</span>
+          <select id="presetCat">
+            <option value="custom">Custom (enter E and I)</option>
+            <option value="steel">Steel W-Shapes (AISC / CISC)</option>
+            <option value="wood">Dimensional Lumber &amp; LVL</option>
+          </select>
+        </label>
+        <label for="presetSec" id="presetSecLab" hidden>Section
+          <select id="presetSec"></select>
+        </label>
+        <div id="secInfo" class="sec-info" hidden></div>
+      </div>
       <p class="hint">Downward loads are positive. Diagrams use sagging moment positive.</p>
     </section>
 
@@ -59,12 +82,53 @@
       <h2>Results</h2>
       <div id="cards" class="kpis"></div>
       <div id="warn" class="warn" hidden></div>
+      <div class="print-inputs" id="printInputs"></div>
       <div class="diagram"><h3>Loading and supports</h3><svg id="dLoad" viewBox="0 0 640 150" role="img" aria-label="Beam loading diagram"></svg></div>
       <div class="diagram"><h3>Shear force V</h3><svg id="dShear" viewBox="0 0 640 190" role="img" aria-label="Shear diagram"></svg></div>
       <div class="diagram"><h3>Bending moment M</h3><svg id="dMoment" viewBox="0 0 640 190" role="img" aria-label="Bending moment diagram"></svg></div>
       <div class="diagram"><h3>Deflection (downward positive)</h3><svg id="dDefl" viewBox="0 0 640 190" role="img" aria-label="Deflection diagram"></svg></div>
     </section>
   </div>
+
+  <section class="card codecheck" id="codeCheck">
+    <h2>Code Check: deflection limit, flexure and shear <span class="new">v1.1</span></h2>
+    <div class="cc-controls">
+      <label>Code mode
+        <select id="ccCode">
+          <option value="CSA">CSA S16-19 (Canada)</option>
+          <option value="LRFD">AISC 360-22 LRFD (US)</option>
+          <option value="ASD">AISC 360-22 ASD (US)</option>
+          <option value="SERVICE">Serviceability Only (Wood/Custom)</option>
+        </select>
+      </label>
+      <label>Steel grade Fy
+        <select id="ccFy"></select>
+      </label>
+      <label id="ccFyCustomLab" hidden>Custom Fy <span class="unit" id="ccFyUnit">(MPa)</span>
+        <input type="number" id="ccFyCustom" step="any" min="0" value="345">
+      </label>
+      <label>Deflection limit
+        <select id="ccLimit">
+          <option value="180">L/180</option>
+          <option value="240">L/240</option>
+          <option value="360" selected>L/360</option>
+          <option value="480">L/480</option>
+        </select>
+      </label>
+      <label>Plastic modulus Zx <span class="unit" id="ccZUnit">(mm&sup3;)</span>
+        <input type="number" id="ccZ" step="any" min="0">
+      </label>
+      <label>Web shear area Aw <span class="unit" id="ccAwUnit">(mm&sup2;)</span>
+        <input type="number" id="ccAw" step="any" min="0">
+      </label>
+    </div>
+    <p class="hint" id="ccSection"></p>
+    <div class="cc-overall" id="ccOverall"></div>
+    <div class="cc-scroll"><table class="cc-table" id="ccTable" aria-label="Code check results"></table></div>
+    <p class="hint cc-note"><strong>Engineering note:</strong> Assumes Class 1/2 compact section with full lateral support (no LTB reduction). Preliminary/educational use only. Strength checks compare the analysis results with the chosen code resistance, so enter factored loads for CSA S16 / AISC LRFD and service loads for AISC ASD; re-run the deflection check with service loads. Aw = d &times; tw for W-shapes. Wood and custom sections: use Serviceability Only, or enter Zx and Aw yourself.</p>
+  </section>
+
+  <section class="print-disclaimer" id="printDisclaimer"><strong>Disclaimer:</strong> For preliminary checks, learning and estimation only. Results assume linear-elastic behaviour, prismatic members, small deflections and idealised supports. Steel strength checks assume Class 1/2 compact sections with full lateral support (no LTB reduction). Not a substitute for design by a licensed professional engineer. Generated with BeamQuickCheck.</section>
 
   <section class="card" id="toolkit">
     <div class="split">
@@ -75,7 +139,8 @@
           <li>Simply supported beam: full UDL, partial UDL and point load anywhere</li>
           <li>Cantilever and two-span continuous beam (including pattern loading)</li>
           <li>Section properties for rectangles, circles, I-shapes and hollow boxes</li>
-          <li>Allowable-stress and deflection-limit checks with PASS/FAIL</li>
+          <li>Built-in Section Library: 18 AISC/CISC W-shapes and 10 lumber/LVL sections (SI + US)</li>
+          <li>CSA S16-19, AISC 360-22 LRFD/ASD flexural and shear checks plus deflection-limit checks with PASS/FAIL</li>
           <li>ASCE 7 LRFD and NBC 2020 load combinations</li>
           <li>SI / US unit switch and automatic diagrams</li>
         </ul>
@@ -96,13 +161,14 @@
     <h3>How is deflection computed?</h3>
     <p>The calculator builds a finite-element model of the beam (Euler-Bernoulli beam elements) using the E and I you enter, so it handles partial uniform loads and point loads at any position.</p>
     <h3>Can I use the results for real designs?</h3>
-    <p>No. These are preliminary checks for learning and estimation. They assume linear-elastic behaviour, prismatic members and ideal supports, and they do not check lateral-torsional buckling, shear deformation or code resistance factors. Have a licensed professional engineer verify any real project.</p>
+    <p>No. These are preliminary checks for learning and estimation. They assume linear-elastic behaviour, prismatic members and ideal supports, and they do not check lateral-torsional buckling or shear deformation, and the steel code checks assume Class 1/2 compact sections with full lateral support. Have a licensed professional engineer verify any real project.</p>
   </section>
 </main>
 
 <footer class="wrap"><p>BeamQuickCheck · Free beam calculator · For education and preliminary checks only.</p><p><a href="simply-supported-beam-calculator.html">Simply supported beam calculator</a> · <a href="cantilever-beam-calculator.html">Cantilever beam calculator</a> · <a href="continuous-beam-calculator.html">Continuous beam calculator</a></p></footer>
 
 <script src="beam.js"></script>
+<script src="sections.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -52,3 +52,76 @@ table.ex{border-collapse:collapse;width:100%;max-width:560px;font-size:14px;marg
 table.ex th,table.ex td{border-bottom:1px solid var(--line);text-align:left;padding:6px 10px}
 table.ex th{background:#f8fbff;color:var(--navy)}
 footer a{color:var(--steel)}
+
+/* v1.1: section presets, code check, calc sheet header */
+.new{display:inline-block;font-size:10px;font-weight:700;background:#dbeafe;color:#1e40af;border-radius:999px;padding:1px 7px;vertical-align:middle;margin-left:4px}
+.preset{margin-top:14px;padding:10px 12px;border:1px dashed #9fb3c8;border-radius:10px;background:#f8fbff}
+.preset label{margin-top:4px}
+.sec-info{margin-top:8px;font-size:12px}
+.sec-info .sec-name{font-weight:700;color:var(--navy);margin-bottom:4px}
+.sec-info table{border-collapse:collapse;width:100%}
+.sec-info td{padding:2px 4px;border-bottom:1px solid var(--line)}
+.sec-info td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.sec-info td:nth-child(3){color:var(--muted);width:44px}
+.sec-info[data-modified="1"] .sec-name::after{content:" (E or I edited)";font-weight:500;color:var(--muted)}
+.sheet-head{margin-top:18px;padding:12px 20px}
+.sh-title{font-size:13px;color:var(--navy)}
+.sh-fields{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;align-items:end}
+.sh-fields label{margin:4px 0 0}
+.sh-fields input{background:#fff}
+.print-btn{margin:0;cursor:pointer;border:0;font-size:14px;white-space:nowrap}
+.cc-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.cc-controls label{margin:0}
+.cc-controls input:disabled,.cc-controls select:disabled{background:#f1f5f9;color:#94a3b8}
+.cc-scroll{overflow-x:auto}
+table.cc-table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+.cc-table th,.cc-table td{border-bottom:1px solid var(--line);text-align:left;padding:7px 10px}
+.cc-table th{background:#f8fbff;color:var(--navy);font-size:12px}
+.cc-table td.st{text-align:center}
+.badge{display:inline-block;min-width:58px;text-align:center;padding:2px 10px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:.03em}
+.badge.pass{background:#bbf7d0;color:#14532d}
+.badge.fail{background:#fecaca;color:#7f1d1d}
+.badge.na{background:#e5e7eb;color:#374151}
+.cc-overall{margin-top:10px;font-weight:600}
+.cc-overall-label{color:var(--muted);font-weight:600;margin-right:4px}
+.cc-note{margin-top:10px}
+.print-inputs,.print-head,.print-disclaimer{display:none}
+@media (max-width:860px){.sh-fields{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.sh-fields{grid-template-columns:1fr}}
+
+/* Printable engineering calc sheet */
+@media print{
+  @page{size:letter;margin:10mm}
+  html,body{background:#fff!important;font-size:10px;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top,.hero,.calc-links,nav,#toolkit,#faq,#formulas,#example,#more,footer,.sheet-head,.print-btn,.hint:not(.cc-note),#buyBtn{display:none!important}
+  .wrap{max-width:none;padding:0}
+  main.wrap{padding:0}
+  .print-head{display:block!important;border:1.5px solid #1f3a5f;border-radius:4px;padding:4px 8px;margin:0 0 6px}
+  .print-head .ph-brand{font-weight:800;color:#1f3a5f;font-size:13px;margin-bottom:2px}
+  .print-head table{border-collapse:collapse;width:100%}
+  .print-head th{font-size:9px;text-align:left;color:#5b6775;width:25%;font-weight:600}
+  .print-head td{font-size:11px;font-weight:700;border-bottom:1px solid #94a3b8;height:16px}
+  .grid{display:grid;grid-template-columns:34% 1fr;gap:8px;margin:0 0 6px}
+  .card{box-shadow:none;border:1px solid #b8c2cc;border-radius:4px;padding:6px 8px;margin:0 0 6px;break-inside:avoid}
+  h2{font-size:12px;margin:0 0 4px}
+  h3{font-size:10px;margin:4px 0 2px}
+  .inputs label,.cc-controls label{font-size:9px;margin:2px 0}
+  .inputs input,.inputs select,.cc-controls input,.cc-controls select{padding:1px 4px;font-size:9px;border-color:#cbd5e1}
+  .preset{margin-top:4px;padding:3px 6px}
+  .sec-info{font-size:8.5px}
+  .print-inputs{display:none!important}
+  .kpis{grid-template-columns:repeat(4,1fr);gap:4px}
+  .kpi{padding:3px 6px;border-radius:4px}
+  .kpi .v{font-size:12px}
+  .kpi .l,.kpi .u{font-size:8.5px}
+  .diagram{margin-top:4px;break-inside:avoid}
+  .diagram svg{border-radius:3px}
+  #dLoad{max-height:95px}
+  .results .diagram svg{max-height:120px}
+  .cc-controls{grid-template-columns:repeat(6,1fr);gap:4px}
+  table.cc-table{font-size:9.5px}
+  .cc-table th,.cc-table td{padding:3px 6px}
+  .cc-note{font-size:8.5px;margin-top:4px}
+  .print-disclaimer{display:block!important;font-size:8.5px;color:#333;border-top:1px solid #94a3b8;padding-top:3px;margin-top:4px}
+  .badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
