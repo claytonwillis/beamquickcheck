@@ -1,6 +1,6 @@
 # BeamQuickCheck
 
-**Live site:** https://claytonwillis.github.io/beamquickcheck/
+**Live site:** https://beamquickcheck.surge.sh/
 
 BeamQuickCheck is a free online beam calculator for structural and civil engineering students and junior engineers. It computes support reactions, shear force, bending moment and deflection, and draws the loading, shear, moment and deflection diagrams, in SI or US units.
 
@@ -8,11 +8,11 @@ BeamQuickCheck is a free online beam calculator for structural and civil enginee
 
 | Page | URL |
 |---|---|
-| All beam types | https://claytonwillis.github.io/beamquickcheck/ |
-| Simply supported beam calculator | https://claytonwillis.github.io/beamquickcheck/simply-supported-beam-calculator.html |
-| Cantilever beam calculator | https://claytonwillis.github.io/beamquickcheck/cantilever-beam-calculator.html |
-| Continuous beam calculator (two equal spans) | https://claytonwillis.github.io/beamquickcheck/continuous-beam-calculator.html |
-| Free Lite Excel sample | https://claytonwillis.github.io/beamquickcheck/downloads/Beam-Quick-Check-Lite-FREE.xlsx |
+| All beam types | https://beamquickcheck.surge.sh/ |
+| Simply supported beam calculator | https://beamquickcheck.surge.sh/simply-supported-beam-calculator.html |
+| Cantilever beam calculator | https://beamquickcheck.surge.sh/cantilever-beam-calculator.html |
+| Continuous beam calculator (two equal spans) | https://beamquickcheck.surge.sh/continuous-beam-calculator.html |
+| Free Lite Excel sample | https://beamquickcheck.surge.sh/downloads/Beam-Quick-Check-Lite-FREE.xlsx |
 
 Supported cases:
 

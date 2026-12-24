@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://claytonwillis.github.io/beamquickcheck/sitemap.xml
+Sitemap: https://beamquickcheck.surge.sh/sitemap.xml
