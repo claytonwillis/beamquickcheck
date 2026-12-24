@@ -412,6 +412,31 @@
     syncSectionInputs(); compute();
   });
   if (CHECKOUT_URL) { var b = $("buyBtn"); b.href = CHECKOUT_URL; b.target = "_blank"; b.rel = "noopener"; $("buyNote").textContent = "Secure checkout via Payhip (PayPal or card). Instant download after purchase."; }
+  // v1.2 deep links: ?section=<name>&units=<SI|US> (from section-properties.html)
+  (function () {
+    var q;
+    try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
+    var qu = (q.get("units") || "").toUpperCase();
+    if ((qu === "SI" || qu === "US") && qu !== sysSel.value) {
+      sysSel.value = qu;
+      sysSel.dispatchEvent(new Event("change"));
+    }
+    var qs = q.get("section");
+    if (qs && window.SectionData) {
+      var all = SectionData.list(sysSel.value), hit = null;
+      for (var i = 0; i < all.length; i++) if (all[i].name === qs || all[i].name.toLowerCase() === qs.toLowerCase()) hit = all[i];
+      if (hit) {
+        preset.cat = hit.family === "steel" ? "steel" : "wood";
+        preset.name = hit.name;
+        $("presetCat").value = preset.cat;
+        fillSectionList();
+        $("presetSec").value = hit.name;
+        applyPreset(hit.name, true);
+        $("secInfo").removeAttribute("data-modified");
+        showSectionInfo();
+      }
+    }
+  })();
   renderFields(); compute();
   window.__bqcCompute = compute;
 })();

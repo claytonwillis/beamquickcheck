@@ -139,3 +139,67 @@ table.cc-table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px
   .cc-table td:not(:first-child):not(.st){grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,8.2em) minmax(0,1fr);gap:8px}
   .cc-table td:not(:first-child):not(.st)::before{content:attr(data-label);font-weight:700;color:var(--steel);font-size:12px}
 }
+
+/* v1.2: column buckling calculator + section properties explorer */
+.kpi-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.kpi-sub .badge{min-width:0}
+.res-table td:nth-child(2){font-variant-numeric:tabular-nums;font-weight:600}
+.explorer-controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.explorer-controls label{margin:0}
+.cat-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.sec-scroll{overflow-x:auto;max-width:100%}
+table.sec-table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:6px}
+.sec-table th,.sec-table td{border-bottom:1px solid var(--line);text-align:right;padding:6px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sec-table th{background:#f8fbff;color:var(--navy);font-size:12px;position:sticky;top:0}
+.sec-table th:first-child,.sec-table td.nm{text-align:left}
+.sec-table td.nm{font-weight:700;color:var(--navy)}
+.sec-table tbody tr:hover{background:#f8fbff}
+.sec-table .act{text-align:left}
+.sort-btn{all:unset;cursor:pointer;font-weight:700;color:var(--navy);white-space:nowrap}
+.sort-btn:focus-visible{outline:2px solid #8fc1ff}
+.tag{display:inline-block;font-size:10px;font-weight:700;background:#ecfccb;color:#3f6212;border-radius:999px;padding:0 6px;margin-left:4px;vertical-align:middle}
+.lnk{display:inline-block;font-size:12px;font-weight:700;color:var(--steel);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:2px 7px;margin:1px 2px 1px 0;background:#fff}
+.lnk:hover{background:#eef4fb}
+.custom-grid{grid-template-columns:300px 1fr;margin:6px 0 12px}
+#shapeSvg{width:100%;height:auto;max-width:520px;display:block;margin:0 auto;background:#fcfdff;border:1px solid var(--line);border-radius:8px}
+.prop-kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.tool-page .grid{margin-top:18px}
+img,svg{max-width:100%}
+@media (max-width:860px){.explorer-controls{grid-template-columns:1fr 1fr}.custom-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.explorer-controls{grid-template-columns:1fr}}
+@media screen and (max-width:640px){
+  /* phones: stack each section row as a card so nothing needs horizontal scrolling */
+  .sec-scroll{overflow-x:visible}
+  table.sec-table{display:block;font-size:13px}
+  .sec-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .sec-table tbody{display:block}
+  .sec-table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 8px;background:#fbfdff}
+  .sec-table td{display:block;border:0;padding:2px 0;text-align:left;white-space:normal;min-width:0}
+  .sec-table td.nm{grid-column:1 / -1;font-size:15px}
+  .sec-table td:not(.nm):not(.act)::before{content:attr(data-label);display:block;font-size:11px;color:var(--steel);font-weight:600}
+  .sec-table td.act{grid-column:1 / -1;margin-top:4px}
+  .sec-table .sort-mobile{display:block}
+  .res-table td{overflow-wrap:anywhere}
+}
+.sort-mobile{display:none}
+@media print{
+  .tool-page .cat-chips,.tool-page .explorer-controls{display:none!important}
+  .tool-page .diagram svg{max-height:300px}
+  .column-page .grid{grid-template-columns:32% 1fr}
+  .column-page .inputs label{font-size:9px;margin:2px 0}
+  .column-page .inputs input,.column-page .inputs select{padding:1px 4px;font-size:9px}
+  .column-page #bucklingCurve{max-height:210px}
+  .column-page .grid,.column-page .grid > .card{break-inside:auto}
+  .column-page .sec-info{font-size:8px}
+  .column-page table.cc-table{font-size:8.5px}
+  .column-page .cc-table th,.column-page .cc-table td{padding:2px 5px}
+  .print-inputs{display:block!important;font-size:9px}
+  .print-inputs h3{margin:4px 0 2px}
+  .pi-table{border-collapse:collapse;width:100%}
+  .pi-table td{border-bottom:1px solid #e2e8f0;padding:1px 4px}
+}
+
+
+.tool-page [hidden]{display:none!important}

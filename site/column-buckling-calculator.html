@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Column Buckling Calculator: Euler, CSA S16 and AISC 360 Steel Column Capacity</title>
+<meta name="description" content="Free column buckling calculator. Check steel columns to CSA S16-19 or AISC 360-22 LRFD/ASD, or use Euler buckling for wood posts. Pick a W-shape or lumber section, set K, L and P, and see KL/r, Pe, capacity, utilization and the buckling curve.">
+<link rel="canonical" href="https://beamquickcheck.flinger.app/column-buckling-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BeamQuickCheck">
+<meta property="og:title" content="Column Buckling Calculator: Euler, CSA S16 and AISC 360 Steel Column Capacity">
+<meta property="og:description" content="Free column buckling calculator. Check steel columns to CSA S16-19 or AISC 360-22 LRFD/ASD, or use Euler buckling for wood posts. Pick a W-shape or lumber section, set K, L and P, and see KL/r, Pe, capacity, utilization and the buckling curve.">
+<meta property="og:url" content="https://beamquickcheck.flinger.app/column-buckling-calculator.html">
+<meta property="og:image" content="https://beamquickcheck.flinger.app/img/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Column Buckling Calculator: Euler, CSA S16 and AISC 360 Steel Column Capacity">
+<meta name="twitter:description" content="Free column buckling calculator. Check steel columns to CSA S16-19 or AISC 360-22 LRFD/ASD, or use Euler buckling for wood posts. Pick a W-shape or lumber section, set K, L and P, and see KL/r, Pe, capacity, utilization and the buckling curve.">
+<meta name="twitter:image" content="https://beamquickcheck.flinger.app/img/og-preview.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the effective length factor K?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "K relates the unbraced length L to the effective length KL of an equivalent pinned-end column. Theoretical values are 1.0 for pinned-pinned, 0.5 for fixed-fixed, 0.7 for fixed-pinned and 2.0 for fixed-free (cantilever) ends. Design codes often recommend slightly higher values to allow for imperfect fixity; choose Custom K to enter them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which buckling axis should I check?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Check the axis with the larger KL/r. For W-shapes the weak axis (ry) usually governs unless the column is braced differently about each axis. If the unbraced lengths or K values differ between axes, run the check for each axis and use the lower capacity."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between CSA S16 and AISC 360 column curves?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "CSA S16-19 Cl. 13.3.1 uses Cr = φAFy(1 + λ2n)&minus;1/n with φ = 0.90 and n = 1.34 for W-shapes (Class C). AISC 360-22 E3 uses an inelastic curve 0.658Fy/FeFy up to KL/r = 4.71√(E/Fy) and 0.877Fe beyond it, with φ = 0.90 (LRFD) or Ω = 1.67 (ASD)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is the Euler load higher than the code capacity?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The Euler load Pe = π²EI/(KL)² assumes a perfectly straight, elastic column. Real steel columns have residual stresses and initial out-of-straightness, so codes reduce the capacity below Pe and apply resistance or safety factors."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I check a wood post?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Pick a lumber or LVL section (or a custom rectangle) and choose the Euler elastic check. The result is an elastic buckling load only; wood design codes such as CSA O86 or the NDS apply their own column stability factors, so treat it as a preliminary check."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What slenderness limit applies to columns?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "CSA S16 Cl. 10.4.2.1 limits KL/r to 200 for compression members, and AISC recommends KL/r not exceed 200. The calculator flags KL/r > 200 for the CSA and AISC checks."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body class="tool-page column-page">
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./">Beam<span>Quick</span>Check</a>
+    <nav><a href="#calculator">Calculator</a><a href="#formulas">Formulas</a><a href="#toolkit">Excel toolkit</a><a href="#faq">FAQ</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">BeamQuickCheck</a> &rsaquo; Column buckling calculator</p>
+    <h1>Column buckling calculator</h1>
+    <p>Axial compression capacity of steel columns to CSA S16-19 and AISC 360-22 (LRFD/ASD), plus Euler buckling for wood posts. SI or US units. Runs in your browser, nothing to install.</p>
+  </div>
+</section>
+
+<main class="wrap" id="calculator">
+  <section class="card sheet-head" id="sheetHead" aria-label="Calc sheet header">
+    <div class="sh-title"><strong>Calc sheet header</strong> <span class="hint">(optional: appears on the printed / PDF calc sheet)</span></div>
+    <div class="sh-fields">
+      <label>Project <input type="text" id="hProject" placeholder="e.g. Mezzanine columns" autocomplete="off"></label>
+      <label>Column ID <input type="text" id="hBeam" placeholder="e.g. C-1" autocomplete="off"></label>
+      <label>Designer <input type="text" id="hDesigner" placeholder="e.g. initials" autocomplete="off"></label>
+      <label>Date <input type="text" id="hDate" autocomplete="off"></label>
+      <button type="button" class="btn print-btn" id="printBtn">Print / Save PDF Calc Sheet</button>
+    </div>
+  </section>
+  <nav class="calc-links" aria-label="Calculators"><a href="index.html">All beam types</a> <a href="simply-supported-beam-calculator.html">Simply supported beam</a> <a href="cantilever-beam-calculator.html">Cantilever beam</a> <a href="continuous-beam-calculator.html">Continuous beam</a> <span class="cur" aria-current="page">Column buckling</span> <a href="section-properties.html">Section properties</a></nav>
+  <div class="grid">
+    <section class="card inputs">
+      <h2>Inputs</h2>
+      <label>Design code
+        <select id="colCode">
+          <option value="CSA">CSA S16-19 Cl. 13.3.1 (Canada)</option>
+          <option value="LRFD">AISC 360-22 LRFD (US)</option>
+          <option value="ASD">AISC 360-22 ASD (US)</option>
+          <option value="EULER">Euler elastic buckling (wood / service)</option>
+        </select>
+      </label>
+      <label>Units
+        <select id="colSys"><option value="SI">SI (kN, m, MPa, mm)</option><option value="US">US (kip, ft, ksi, in)</option></select>
+      </label>
+      <label>Section source
+        <select id="colSrc"><option value="library">Section library (W-shapes, lumber, LVL)</option><option value="custom">Custom section</option></select>
+      </label>
+      <label id="libSecLab">Section
+        <select id="colSec"></select>
+      </label>
+      <label id="custShapeLab" hidden>Custom shape
+        <select id="custShape"><option value="rect">Rectangle</option><option value="ibeam">I-beam</option><option value="box">Hollow box</option><option value="circle">Solid circle</option></select>
+      </label>
+      <div id="custDims" class="row2" hidden></div>
+      <div id="colSecInfo" class="sec-info"></div>
+      <label>Buckling axis
+        <select id="colAxis"><option value="weak">Weak axis (about y-y, ry)</option><option value="strong">Strong axis (about x-x, rx)</option></select>
+      </label>
+      <label>End condition (effective length factor K)
+        <select id="colK">
+          <option value="1.0">Pinned - pinned: K = 1.0</option>
+          <option value="0.5">Fixed - fixed: K = 0.5</option>
+          <option value="0.7">Fixed - pinned: K = 0.7</option>
+          <option value="2.0">Fixed - free (cantilever): K = 2.0</option>
+          <option value="custom">Custom K</option>
+        </select>
+      </label>
+      <label id="colKcustomLab" hidden>Custom K
+        <input type="number" id="colKcustom" step="any" min="0" value="1.0">
+      </label>
+      <label>Unbraced length L <span class="unit" id="colLUnit">(m)</span>
+        <input type="number" id="colL" step="any" min="0" value="4">
+      </label>
+      <label>Axial compression P <span class="unit" id="colPUnit">(kN)</span>
+        <input type="number" id="colP" step="any" min="0" value="800">
+      </label>
+      <label>Steel grade Fy
+        <select id="colFy"></select>
+      </label>
+      <label id="colFyCustomLab" hidden>Custom Fy
+        <input type="number" id="colFyCustom" step="any" min="0" value="350">
+      </label>
+      <label>Modulus of elasticity E <span class="unit" id="colEUnit">(MPa)</span>
+        <input type="number" id="colE" step="any" min="0" value="200000">
+      </label>
+      <p class="hint">Enter factored axial compression for CSA S16 / AISC LRFD and service axial compression for AISC ASD and the Euler check.</p>
+    </section>
+
+    <section class="card results">
+      <h2>Results</h2>
+      <div id="colCards" class="kpis"></div>
+      <div id="colWarn" class="warn" hidden></div>
+      <div class="cc-overall" id="colNote"></div>
+      <div class="print-inputs" id="printInputs"></div>
+      <div class="diagram"><h3>Buckling curve: design stress vs KL/r</h3><svg id="bucklingCurve" viewBox="0 0 640 340" role="img" aria-label="Column buckling curve showing code design stress and Euler stress versus slenderness KL/r"></svg></div>
+      <div class="cc-scroll"><table class="cc-table res-table" id="colTable" aria-label="Column check details"></table></div>
+    </section>
+  </div>
+
+  <section class="print-disclaimer" id="printDisclaimer"><strong>Disclaimer:</strong> For preliminary checks, learning and estimation only. Assumes a concentrically loaded, prismatic column buckling in flexure; local buckling, torsional and flexural-torsional buckling, and combined axial load and bending are not checked. Not a substitute for design by a licensed professional engineer. Generated with BeamQuickCheck.</section>
+
+  <section class="card" id="formulas">
+    <h2>Formulas</h2>
+    <div class="formula"><strong>Slenderness and Euler buckling</strong><br>
+      KL/r = K L / r, &nbsp; r = &radic;(I / A)<br>
+      Euler stress: F<sub>e</sub> = &pi;&sup2;E / (KL/r)&sup2;<br>
+      Euler load: P<sub>e</sub> = &pi;&sup2;EI / (KL)&sup2; = F<sub>e</sub> A</div>
+    <div class="formula"><strong>CSA S16-19 Cl. 13.3.1 (flexural buckling)</strong><br>
+      &lambda; = (KL/r) &radic;(F<sub>y</sub> / (&pi;&sup2;E))<br>
+      C<sub>r</sub> = &phi; A F<sub>y</sub> (1 + &lambda;<sup>2n</sup>)<sup>&minus;1/n</sup>, &nbsp; &phi; = 0.90, &nbsp; n = 1.34 (W-shapes, Class C)</div>
+    <div class="formula"><strong>AISC 360-22 Section E3 (flexural buckling)</strong><br>
+      If KL/r &le; 4.71 &radic;(E/F<sub>y</sub>): F<sub>cr</sub> = 0.658<sup>F<sub>y</sub>/F<sub>e</sub></sup> F<sub>y</sub><br>
+      If KL/r &gt; 4.71 &radic;(E/F<sub>y</sub>): F<sub>cr</sub> = 0.877 F<sub>e</sub><br>
+      LRFD: &phi;<sub>c</sub>P<sub>n</sub> = 0.90 F<sub>cr</sub> A &nbsp;&middot;&nbsp; ASD: P<sub>n</sub>/&Omega;<sub>c</sub> = F<sub>cr</sub> A / 1.67</div>
+    <div class="formula"><strong>Checks</strong><br>
+      Utilization = P / capacity &le; 1.0<br>
+      Slenderness: KL/r &le; 200 (CSA S16 Cl. 10.4.2.1; AISC recommended limit)</div>
+    <p>Weak-axis properties of library W-shapes are computed from the tabulated dimensions: I<sub>y</sub> = 2 t<sub>f</sub> b<sub>f</sub>&sup3;/12 + (d &minus; 2t<sub>f</sub>) t<sub>w</sub>&sup3;/12 and r<sub>y</sub> = &radic;(I<sub>y</sub>/A); r<sub>x</sub> = &radic;(I<sub>x</sub>/A). See the <a href="section-properties.html">section properties explorer</a> for every value.</p>
+  </section>
+
+  <section class="card" id="example">
+    <h2>Worked example</h2>
+    <p>The calculator opens with this example: W310x60 column, pinned-pinned (K = 1.0), unbraced length L = 4.0 m, buckling about the weak axis, CSA S16-19 with F<sub>y</sub> = 350 MPa and E = 200,000 MPa, factored axial compression P = 800 kN.</p>
+    <ol class="steps">
+      <li>Section: A = 7,530 mm&sup2;, I<sub>y</sub> = 18.27 &times; 10&#8310; mm&#8308;, so r<sub>y</sub> = &radic;(I<sub>y</sub>/A) = <strong>49.26 mm</strong>.</li>
+      <li>Slenderness: KL/r = 1.0 &times; 4,000 / 49.26 = <strong>81.2</strong> &le; 200, OK.</li>
+      <li>Euler stress: F<sub>e</sub> = &pi;&sup2; &times; 200,000 / 81.2&sup2; = <strong>299.4 MPa</strong>; P<sub>e</sub> = 299.4 &times; 7,530 &times; 10<sup>&minus;3</sup> = <strong>2,254 kN</strong>.</li>
+      <li>&lambda; = 81.2 &radic;(350 / (&pi;&sup2; &times; 200,000)) = <strong>1.081</strong>.</li>
+      <li>C<sub>r</sub> = 0.90 &times; 7,530 &times; 350 &times; (1 + 1.081<sup>2.68</sup>)<sup>&minus;1/1.34</sup> &times; 10<sup>&minus;3</sup> = <strong>1,303 kN</strong>.</li>
+      <li>Utilization = 800 / 1,303 = <strong>61.4%</strong>: PASS.</li>
+    </ol>
+    <table class="ex"><thead><tr><th>Result</th><th>Hand calculation</th><th>Calculator</th></tr></thead><tbody>
+      <tr><td>KL/r</td><td>81.2</td><td>81.2</td></tr>
+      <tr><td>P<sub>e</sub></td><td>2,254 kN</td><td>2,254.5 kN</td></tr>
+      <tr><td>C<sub>r</sub> (CSA S16)</td><td>1,303 kN</td><td>1,302.5 kN</td></tr>
+      <tr><td>Utilization</td><td>61.4%</td><td>61.4%</td></tr>
+    </tbody></table>
+    <p>Switch the code to AISC 360-22 LRFD: KL/r = 81.2 &le; 4.71&radic;(E/F<sub>y</sub>) = 112.6, so F<sub>cr</sub> = 0.658<sup>350/299.4</sup> &times; 350 = 214.6 MPa and &phi;<sub>c</sub>P<sub>n</sub> = 0.90 &times; 214.6 &times; 7,530 &times; 10<sup>&minus;3</sup> = 1,454 kN.</p>
+  </section>
+
+  <section class="card" id="toolkit">
+    <div class="split">
+      <div>
+        <h2>Prefer Excel? Get the Beam Quick-Check Toolkit</h2>
+        <p>Beam analysis in a transparent spreadsheet you can keep, print and adapt: every formula is visible.</p>
+        <ul class="feat">
+          <li>Simply supported beam: full UDL, partial UDL and point load anywhere</li>
+          <li>Cantilever and two-span continuous beam (including pattern loading)</li>
+          <li>Section properties for rectangles, circles, I-shapes and hollow boxes</li>
+          <li>Built-in Section Library: 18 AISC/CISC W-shapes and 10 lumber/LVL sections (SI + US)</li>
+          <li>CSA S16-19, AISC 360-22 LRFD/ASD flexural and shear checks plus deflection-limit checks with PASS/FAIL</li>
+          <li>ASCE 7 LRFD and NBC 2020 load combinations</li>
+          <li>SI / US unit switch and automatic diagrams</li>
+        </ul>
+        <p class="cta">
+          <a class="btn" id="buyBtn" href="https://payhip.com/b/hG8ZF" data-checkout="https://payhip.com/b/hG8ZF" target="_blank" rel="noopener">Get the full toolkit – $14</a>
+          <a class="btn ghost" id="liteBtn" href="downloads/Beam-Quick-Check-Lite-FREE.xlsx" download>Download the free Lite sample</a>
+        </p>
+        <p class="hint" id="buyNote">Secure checkout via Payhip (PayPal or card). Instant download after purchase.</p>
+      </div>
+      <div class="preview"><img src="img/preview-simple-beam.png" alt="Simple Beam sheet of the Beam Quick-Check Toolkit showing inputs, results and diagrams" loading="lazy"></div>
+    </div>
+  </section>
+  <section class="card" id="faq">
+    <h2>FAQ</h2>
+    <h3>What is the effective length factor K?</h3>
+    <p>K relates the unbraced length L to the effective length KL of an equivalent pinned-end column. Theoretical values are 1.0 for pinned-pinned, 0.5 for fixed-fixed, 0.7 for fixed-pinned and 2.0 for fixed-free (cantilever) ends. Design codes often recommend slightly higher values to allow for imperfect fixity; choose Custom K to enter them.</p>
+    <h3>Which buckling axis should I check?</h3>
+    <p>Check the axis with the larger KL/r. For W-shapes the weak axis (ry) usually governs unless the column is braced differently about each axis. If the unbraced lengths or K values differ between axes, run the check for each axis and use the lower capacity.</p>
+    <h3>What is the difference between CSA S16 and AISC 360 column curves?</h3>
+    <p>CSA S16-19 Cl. 13.3.1 uses Cr = &phi;AFy(1 + &lambda;<sup>2n</sup>)<sup>&minus;1/n</sup> with &phi; = 0.90 and n = 1.34 for W-shapes (Class C). AISC 360-22 E3 uses an inelastic curve 0.658<sup>Fy/Fe</sup>Fy up to KL/r = 4.71&radic;(E/Fy) and 0.877Fe beyond it, with &phi; = 0.90 (LRFD) or &Omega; = 1.67 (ASD).</p>
+    <h3>Why is the Euler load higher than the code capacity?</h3>
+    <p>The Euler load Pe = &pi;&sup2;EI/(KL)&sup2; assumes a perfectly straight, elastic column. Real steel columns have residual stresses and initial out-of-straightness, so codes reduce the capacity below Pe and apply resistance or safety factors.</p>
+    <h3>Can I check a wood post?</h3>
+    <p>Yes. Pick a lumber or LVL section (or a custom rectangle) and choose the Euler elastic check. The result is an elastic buckling load only; wood design codes such as CSA O86 or the NDS apply their own column stability factors, so treat it as a preliminary check.</p>
+    <h3>What slenderness limit applies to columns?</h3>
+    <p>CSA S16 Cl. 10.4.2.1 limits KL/r to 200 for compression members, and AISC recommends KL/r not exceed 200. The calculator flags KL/r &gt; 200 for the CSA and AISC checks.</p>
+    <h3>Can I use the results for real designs?</h3>
+    <p>No. These are preliminary checks for learning and estimation. They assume a concentrically loaded column that buckles in flexure and do not check local buckling of slender elements, torsional or flexural-torsional buckling, or combined axial load and bending. Have a licensed professional engineer verify any real project.</p>
+  </section>
+
+  <section class="card" id="more">
+    <h2>More calculators</h2>
+    <nav class="calc-links" aria-label="Calculators"><a href="index.html">All beam types</a> <a href="simply-supported-beam-calculator.html">Simply supported beam</a> <a href="cantilever-beam-calculator.html">Cantilever beam</a> <a href="continuous-beam-calculator.html">Continuous beam</a> <span class="cur" aria-current="page">Column buckling</span> <a href="section-properties.html">Section properties</a></nav>
+  </section>
+</main>
+
+<footer class="wrap"><p>BeamQuickCheck &middot; Free beam and column calculators &middot; For education and preliminary checks only.</p><p><a href="index.html">Beam calculator</a> &middot; <a href="section-properties.html">Section properties</a> &middot; <a href="simply-supported-beam-calculator.html">Simply supported beam calculator</a> &middot; <a href="cantilever-beam-calculator.html">Cantilever beam calculator</a> &middot; <a href="continuous-beam-calculator.html">Continuous beam calculator</a></p></footer>
+
+<script src="sections.js"></script>
+<script src="column.js"></script>
+<script src="column-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section Properties: Steel W-Shape and Lumber Ix, Sx, Zx, rx, Iy and ry Tables</title>
+<meta name="description" content="Free section properties explorer for 18 AISC/CISC W-shapes and 10 lumber/LVL sizes in SI or US units: area, Ix, Sx, Zx, rx, Iy and ry, with search, filters and sorting, plus a custom section calculator for rectangles, I-beams, hollow boxes and circles.">
+<link rel="canonical" href="https://beamquickcheck.flinger.app/section-properties.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BeamQuickCheck">
+<meta property="og:title" content="Section Properties: Steel W-Shape and Lumber Ix, Sx, Zx, rx, Iy and ry Tables">
+<meta property="og:description" content="Free section properties explorer for 18 AISC/CISC W-shapes and 10 lumber/LVL sizes in SI or US units: area, Ix, Sx, Zx, rx, Iy and ry, with search, filters and sorting, plus a custom section calculator for rectangles, I-beams, hollow boxes and circles.">
+<meta property="og:url" content="https://beamquickcheck.flinger.app/section-properties.html">
+<meta property="og:image" content="https://beamquickcheck.flinger.app/img/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Section Properties: Steel W-Shape and Lumber Ix, Sx, Zx, rx, Iy and ry Tables">
+<meta name="twitter:description" content="Free section properties explorer for 18 AISC/CISC W-shapes and 10 lumber/LVL sizes in SI or US units: area, Ix, Sx, Zx, rx, Iy and ry, with search, filters and sorting, plus a custom section calculator for rectangles, I-beams, hollow boxes and circles.">
+<meta name="twitter:image" content="https://beamquickcheck.flinger.app/img/og-preview.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the difference between Sx and Zx?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sx is the elastic section modulus Ix divided by the distance from the neutral axis to the extreme fibre. Zx is the plastic section modulus, the first moment of the areas above and below the plastic neutral axis. The ratio Zx/Sx is the shape factor: 1.5 for a rectangle, about 1.10 to 1.15 for W-shapes and 16/(3π) ≈ 1.70 for a solid circle."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are rx and ry?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "rx and ry are the radii of gyration about the strong (x-x) and weak (y-y) axes: rx = √(Ix/A) and ry = √(Iy/A). Column slenderness KL/r uses the radius of gyration about the axis of buckling."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How are the weak-axis properties of W-shapes calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iy is computed from the tabulated dimensions with Iy = 2 tf bf³/12 + (d &minus; 2tf) tw³/12, which idealises the section with square corners and ignores fillets. Sy = 2Iy/bf. Depth, flange width, area, Ix, Sx and Zx are the published CISC/AISC tabulated values."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What lumber sizes are used?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dressed (dry) sizes: a 2x10 is 1.5 in × 9.25 in (38 × 235 mm), a 2x12 is 1.5 × 11.25 in, and a 4x10 is 3.5 × 9.25 in. Properties are exact for the rectangular dressed section."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I use a section in the beam or column calculator?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Click Beam → to open the beam calculator with that section preset, or Column → to open the column buckling calculator with it. The units you selected here are carried in the link."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I switch between SI and US units?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Use the Units menu to show dimensions in mm or inches and properties in mm-based or inch-based units."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body class="tool-page sections-page">
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./">Beam<span>Quick</span>Check</a>
+    <nav><a href="#explorer">Section table</a><a href="#custom">Custom section</a><a href="#formulas">Formulas</a><a href="#faq">FAQ</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">BeamQuickCheck</a> &rsaquo; Section properties</p>
+    <h1>Steel W-shape and lumber section properties</h1>
+    <p>Area, Ix, Sx, Zx, rx, Iy and ry for 18 AISC/CISC W-shapes and 10 lumber and LVL sizes, in SI or US units, plus a custom section property calculator.</p>
+  </div>
+</section>
+
+<main class="wrap" id="calculator">
+  <nav class="calc-links" aria-label="Calculators"><a href="index.html">All beam types</a> <a href="simply-supported-beam-calculator.html">Simply supported beam</a> <a href="cantilever-beam-calculator.html">Cantilever beam</a> <a href="continuous-beam-calculator.html">Continuous beam</a> <a href="column-buckling-calculator.html">Column buckling</a> <span class="cur" aria-current="page">Section properties</span></nav>
+
+  <section class="card" id="explorer">
+    <h2>Section properties explorer <span class="new">v1.2</span></h2>
+    <div class="explorer-controls">
+      <label>Search sections
+        <input type="search" id="secSearch" placeholder="e.g. W310, 2x10, LVL" autocomplete="off">
+      </label>
+      <label>Category
+        <select id="secCat">
+          <option value="all">All</option>
+          <option value="steelSI">SI W-Shapes</option>
+          <option value="steelUS">US W-Shapes</option>
+          <option value="wood">Lumber &amp; LVL</option>
+        </select>
+      </label>
+      <label>Units
+        <select id="secSys"><option value="SI">SI (mm)</option><option value="US">US (in)</option></select>
+      </label>
+    </div>
+    <div class="cat-chips" role="group" aria-label="Category filter">
+      <button type="button" class="chip" data-cat-btn="all">All</button>
+      <button type="button" class="chip" data-cat-btn="steelSI">SI W-Shapes</button>
+      <button type="button" class="chip" data-cat-btn="steelUS">US W-Shapes</button>
+      <button type="button" class="chip" data-cat-btn="wood">Lumber &amp; LVL</button>
+    </div>
+    <p class="hint" id="secCount"></p>
+    <div class="sec-scroll"><table class="sec-table" id="secTable" aria-label="Section properties"></table></div>
+    <p class="hint" id="secEmpty" hidden>No sections match your search.</p>
+    <p class="hint">Click a column heading to sort. <strong>Beam →</strong> opens the beam calculator with that section preset; <strong>Column →</strong> opens the column buckling calculator. d and bf are the depth and flange width (for lumber, the dressed height and width). W-shape A, Ix, Sx and Zx are published CISC/AISC values; Iy, rx and ry are computed from d, bf, tw and tf.</p>
+  </section>
+
+  <section class="card" id="custom">
+    <h2>Custom section property calculator</h2>
+    <div class="grid custom-grid">
+      <div class="inputs">
+        <label>Shape
+          <select id="csShape"><option value="rect">Rectangle</option><option value="ibeam">I-beam</option><option value="box">Hollow box</option><option value="circle">Solid circle</option></select>
+        </label>
+        <div id="csDims" class="row2"></div>
+        <div id="csWarn" class="warn" hidden></div>
+        <p class="hint">Dimensions use the units selected above (mm for SI, in for US). x-x is the horizontal centroidal axis.</p>
+      </div>
+      <div>
+        <div class="diagram"><svg id="shapeSvg" viewBox="0 0 420 320" role="img" aria-label="Cross-section drawing with centroidal x and y axes"></svg></div>
+      </div>
+    </div>
+    <div id="csProps" class="kpis prop-kpis"></div>
+  </section>
+
+  <section class="card" id="formulas">
+    <h2>Formulas</h2>
+    <div class="formula"><strong>Rectangle b &times; h</strong><br>
+      A = b h &nbsp;&middot;&nbsp; I<sub>x</sub> = b h&sup3;/12 &nbsp;&middot;&nbsp; I<sub>y</sub> = h b&sup3;/12<br>
+      S<sub>x</sub> = b h&sup2;/6 &nbsp;&middot;&nbsp; S<sub>y</sub> = h b&sup2;/6 &nbsp;&middot;&nbsp; Z<sub>x</sub> = b h&sup2;/4<br>
+      r<sub>x</sub> = h/&radic;12 &nbsp;&middot;&nbsp; r<sub>y</sub> = b/&radic;12</div>
+    <div class="formula"><strong>I-beam (d, b<sub>f</sub>, t<sub>w</sub>, t<sub>f</sub>)</strong><br>
+      A = 2 b<sub>f</sub> t<sub>f</sub> + (d &minus; 2t<sub>f</sub>) t<sub>w</sub><br>
+      I<sub>x</sub> = [b<sub>f</sub> d&sup3; &minus; (b<sub>f</sub> &minus; t<sub>w</sub>)(d &minus; 2t<sub>f</sub>)&sup3;]/12<br>
+      I<sub>y</sub> = 2 t<sub>f</sub> b<sub>f</sub>&sup3;/12 + (d &minus; 2t<sub>f</sub>) t<sub>w</sub>&sup3;/12<br>
+      Z<sub>x</sub> = b<sub>f</sub> t<sub>f</sub> (d &minus; t<sub>f</sub>) + t<sub>w</sub> (d &minus; 2t<sub>f</sub>)&sup2;/4</div>
+    <div class="formula"><strong>Hollow box b &times; h, wall t (b<sub>i</sub> = b &minus; 2t, h<sub>i</sub> = h &minus; 2t)</strong><br>
+      A = b h &minus; b<sub>i</sub> h<sub>i</sub><br>
+      I<sub>x</sub> = (b h&sup3; &minus; b<sub>i</sub> h<sub>i</sub>&sup3;)/12 &nbsp;&middot;&nbsp; I<sub>y</sub> = (h b&sup3; &minus; h<sub>i</sub> b<sub>i</sub>&sup3;)/12<br>
+      Z<sub>x</sub> = (b h&sup2; &minus; b<sub>i</sub> h<sub>i</sub>&sup2;)/4</div>
+    <div class="formula"><strong>Solid circle, diameter d</strong><br>
+      A = &pi; d&sup2;/4 &nbsp;&middot;&nbsp; I<sub>x</sub> = I<sub>y</sub> = &pi; d&#8308;/64 &nbsp;&middot;&nbsp; S = &pi; d&sup3;/32 &nbsp;&middot;&nbsp; Z<sub>x</sub> = d&sup3;/6 &nbsp;&middot;&nbsp; r = d/4</div>
+    <div class="formula"><strong>General</strong><br>
+      S<sub>x</sub> = I<sub>x</sub> / c &nbsp;&middot;&nbsp; r<sub>x</sub> = &radic;(I<sub>x</sub>/A) &nbsp;&middot;&nbsp; r<sub>y</sub> = &radic;(I<sub>y</sub>/A) &nbsp;&middot;&nbsp; shape factor = Z<sub>x</sub>/S<sub>x</sub></div>
+  </section>
+
+  <section class="card" id="example">
+    <h2>Worked example</h2>
+    <p>Rectangle 140 mm wide &times; 241 mm deep (the default custom rectangle, close to a 6x10 dressed size):</p>
+    <ol class="steps">
+      <li>A = 140 &times; 241 = <strong>33,740 mm&sup2;</strong>.</li>
+      <li>I<sub>x</sub> = 140 &times; 241&sup3; / 12 = <strong>163.30 &times; 10&#8310; mm&#8308;</strong>; I<sub>y</sub> = 241 &times; 140&sup3; / 12 = <strong>55.11 &times; 10&#8310; mm&#8308;</strong>.</li>
+      <li>S<sub>x</sub> = 140 &times; 241&sup2; / 6 = <strong>1,355.2 &times; 10&sup3; mm&sup3;</strong>; Z<sub>x</sub> = 140 &times; 241&sup2; / 4 = <strong>2,032.8 &times; 10&sup3; mm&sup3;</strong>.</li>
+      <li>r<sub>x</sub> = &radic;(I<sub>x</sub>/A) = <strong>69.57 mm</strong>; r<sub>y</sub> = &radic;(I<sub>y</sub>/A) = <strong>40.41 mm</strong>.</li>
+      <li>Shape factor Z<sub>x</sub>/S<sub>x</sub> = <strong>1.500</strong>.</li>
+    </ol>
+    <p>For a W310x60, the published I<sub>x</sub> = 128 &times; 10&#8310; mm&#8308; and A = 7,530 mm&sup2; give r<sub>x</sub> = 130.4 mm, while the computed I<sub>y</sub> = 18.27 &times; 10&#8310; mm&#8308; gives r<sub>y</sub> = 49.3 mm. Use <a href="column-buckling-calculator.html?section=W310x60&amp;units=SI">Column →</a> to check this shape as a column.</p>
+  </section>
+
+  <section class="card" id="toolkit">
+    <div class="split">
+      <div>
+        <h2>Prefer Excel? Get the Beam Quick-Check Toolkit</h2>
+        <p>Beam analysis and this section library in a transparent spreadsheet you can keep, print and adapt: every formula is visible.</p>
+        <ul class="feat">
+          <li>Simply supported beam: full UDL, partial UDL and point load anywhere</li>
+          <li>Cantilever and two-span continuous beam (including pattern loading)</li>
+          <li>Section properties for rectangles, circles, I-shapes and hollow boxes</li>
+          <li>Built-in Section Library: 18 AISC/CISC W-shapes and 10 lumber/LVL sections (SI + US)</li>
+          <li>CSA S16-19, AISC 360-22 LRFD/ASD flexural and shear checks plus deflection-limit checks with PASS/FAIL</li>
+          <li>ASCE 7 LRFD and NBC 2020 load combinations</li>
+          <li>SI / US unit switch and automatic diagrams</li>
+        </ul>
+        <p class="cta">
+          <a class="btn" id="buyBtn" href="https://payhip.com/b/hG8ZF" data-checkout="https://payhip.com/b/hG8ZF" target="_blank" rel="noopener">Get the full toolkit – $14</a>
+          <a class="btn ghost" id="liteBtn" href="downloads/Beam-Quick-Check-Lite-FREE.xlsx" download>Download the free Lite sample</a>
+        </p>
+        <p class="hint" id="buyNote">Secure checkout via Payhip (PayPal or card). Instant download after purchase.</p>
+      </div>
+      <div class="preview"><img src="img/preview-simple-beam.png" alt="Simple Beam sheet of the Beam Quick-Check Toolkit showing inputs, results and diagrams" loading="lazy"></div>
+    </div>
+  </section>
+  <section class="card" id="faq">
+    <h2>FAQ</h2>
+    <h3>What is the difference between Sx and Zx?</h3>
+    <p>Sx is the elastic section modulus Ix divided by the distance from the neutral axis to the extreme fibre. Zx is the plastic section modulus, the first moment of the areas above and below the plastic neutral axis. The ratio Zx/Sx is the shape factor: 1.5 for a rectangle, about 1.10 to 1.15 for W-shapes and 16/(3&pi;) &asymp; 1.70 for a solid circle.</p>
+    <h3>What are rx and ry?</h3>
+    <p>rx and ry are the radii of gyration about the strong (x-x) and weak (y-y) axes: rx = &radic;(Ix/A) and ry = &radic;(Iy/A). Column slenderness KL/r uses the radius of gyration about the axis of buckling.</p>
+    <h3>How are the weak-axis properties of W-shapes calculated?</h3>
+    <p>Iy is computed from the tabulated dimensions with Iy = 2 tf bf&sup3;/12 + (d &minus; 2tf) tw&sup3;/12, which idealises the section with square corners and ignores fillets. Sy = 2Iy/bf. Depth, flange width, area, Ix, Sx and Zx are the published CISC/AISC tabulated values.</p>
+    <h3>What lumber sizes are used?</h3>
+    <p>Dressed (dry) sizes: a 2x10 is 1.5 in &times; 9.25 in (38 &times; 235 mm), a 2x12 is 1.5 &times; 11.25 in, and a 4x10 is 3.5 &times; 9.25 in. Properties are exact for the rectangular dressed section.</p>
+    <h3>How do I use a section in the beam or column calculator?</h3>
+    <p>Click Beam &rarr; to open the beam calculator with that section preset, or Column &rarr; to open the column buckling calculator with it. The units you selected here are carried in the link.</p>
+    <h3>Can I switch between SI and US units?</h3>
+    <p>Yes. Use the Units menu to show dimensions in mm or inches and properties in mm-based or inch-based units.</p>
+    <h3>Can I use the results for real designs?</h3>
+    <p>No. These are reference values for learning and preliminary checks. Custom I-beam properties ignore fillet radii, and tabulated values are rounded as published. Have a licensed professional engineer verify any real project.</p>
+  </section>
+
+  <section class="card" id="more">
+    <h2>More calculators</h2>
+    <nav class="calc-links" aria-label="Calculators"><a href="index.html">All beam types</a> <a href="simply-supported-beam-calculator.html">Simply supported beam</a> <a href="cantilever-beam-calculator.html">Cantilever beam</a> <a href="continuous-beam-calculator.html">Continuous beam</a> <a href="column-buckling-calculator.html">Column buckling</a> <span class="cur" aria-current="page">Section properties</span></nav>
+  </section>
+</main>
+
+<footer class="wrap"><p>BeamQuickCheck &middot; Free beam and column calculators &middot; For education and preliminary checks only.</p><p><a href="index.html">Beam calculator</a> &middot; <a href="column-buckling-calculator.html">Column buckling calculator</a> &middot; <a href="simply-supported-beam-calculator.html">Simply supported beam calculator</a> &middot; <a href="cantilever-beam-calculator.html">Cantilever beam calculator</a> &middot; <a href="continuous-beam-calculator.html">Continuous beam calculator</a></p></footer>
+
+<script src="sections.js"></script>
+<script src="column.js"></script>
+<script src="sections-app.js"></script>
+</body>
+</html>

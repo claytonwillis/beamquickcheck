@@ -1,10 +1,11 @@
-/* BeamQuickCheck v1.1: standard section library + CSA S16 / AISC 360 / deflection code checks.
+/* BeamQuickCheck v1.1 (v1.2 adds Iy, Sy, rx, ry): standard section library + CSA S16 / AISC 360 / deflection code checks.
    Shared by the web calculator (browser global SectionData) and the Node test suite (module.exports).
 
    Steel W-shape properties are the published CISC / AISC tabulated values (rounded as in the tables).
    Each steel section stores SI values [d mm, bf mm, tw mm, tf mm, A mm^2, Ix mm^4, Sx mm^3, Zx mm^3]
    and US customary values [d in, bf in, tw in, tf in, A in^2, Ix in^4, Sx in^3, Zx in^3].
    Web shear area Aw = d * tw (overall depth x web thickness), as used by CSA S16 Cl. 13.4.1.1 and AISC 360 G2.1.
+   v1.2 weak-axis / radius of gyration: steel Iy = 2 (tf bf^3/12) + (d - 2 tf) tw^3/12, Sy = 2 Iy/bf; wood Iy = h b^3/12, Sy = h b^2/6; rx = sqrt(Ix/A), ry = sqrt(Iy/A).
    Lumber / LVL: dressed (dry) sizes; properties computed exactly: Ix = b h^3/12, Sx = b h^2/6, Zx = b h^2/4, A = Aw = b h.
 */
 (function (root) {
@@ -46,14 +47,17 @@
 
   function steelProps(row, sys) {
     var v = sys === "US" ? row[3] : row[2];
+    var Iy = 2 * (v[3] * Math.pow(v[1], 3) / 12) + (v[0] - 2 * v[3]) * Math.pow(v[2], 3) / 12; // v1.2: weak-axis I (sharp-corner idealisation)
     return { name: row[0], family: "steel", group: row[1], d: v[0], bf: v[1], tw: v[2], tf: v[3], A: v[4], Ix: v[5], Sx: v[6], Zx: v[7], Aw: v[0] * v[2],
-             E: E_STEEL[sys === "US" ? "US" : "SI"] };
+             E: E_STEEL[sys === "US" ? "US" : "SI"],
+             Iy: Iy, Sy: 2 * Iy / v[1], rx: Math.sqrt(v[5] / v[4]), ry: Math.sqrt(Iy / v[4]) };
   }
   function woodProps(w, sys) {
     var b = sys === "US" ? w[1] : w[1] * IN, h = sys === "US" ? w[2] : w[2] * IN;
     var e = (w[3] === "lvl" ? E_LVL : E_LUMBER)[sys === "US" ? "US" : "SI"];
     return { name: w[0], family: "wood", material: w[3], b: b, h: h, d: h, bf: b, A: b * h, Ix: b * h * h * h / 12, Sx: b * h * h / 6, Zx: b * h * h / 4, Aw: b * h, E: e,
-             bIn: w[1], hIn: w[2] };
+             bIn: w[1], hIn: w[2],
+             Iy: h * b * b * b / 12, Sy: h * b * b / 6, rx: Math.sqrt(b * h * h * h / 12 / (b * h)), ry: Math.sqrt(h * b * b * b / 12 / (b * h)) };
   }
   function list(sys) {
     return STEEL.map(function (r) { return steelProps(r, sys); }).concat(WOOD.map(function (w) { return woodProps(w, sys); }));
