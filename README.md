@@ -24,10 +24,12 @@ The calculation engine (`site/beam.js`) is an Euler-Bernoulli finite-element bea
 
 ## Repository layout
 
-- `site/`: the static website (HTML, CSS, JS, sitemap, robots.txt)
-- `b64/`: binary assets (the Lite Excel sample and preview images) stored as base64 text
+- `site/`: the static website (HTML, CSS, JS, sitemap, robots.txt, plus `downloads/` and `img/`)
+- `b64/`: the same binary assets stored as base64 text, kept for the Pages assemble step
 - `binary-assets.sha256`: checksums of the decoded binary assets
 - `.github/workflows/deploy-pages.yml`: assembles `_site` (decoding `b64/`), verifies checksums and deploys to GitHub Pages
+
+Serve `site/` as a static folder. The calculator pages, CSS, JS, images, and Lite Excel download all use paths relative to that folder root.
 
 ## Disclaimer
 
