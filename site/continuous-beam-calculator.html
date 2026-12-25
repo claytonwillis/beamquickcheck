@@ -85,6 +85,14 @@
   </div>
 </section>
 
+<aside class="toolkit-bar" id="toolkitBar" aria-label="Excel toolkit">
+  <div class="wrap tb-inner">
+    <span class="tb-text">Need an unlocked, submission-ready Excel calc sheet?</span>
+    <a class="tb-buy" href="https://payhip.com/b/hG8ZF" target="_blank" rel="noopener">Get the 10-sheet v1.2 Toolkit ($14) &rarr;</a>
+    <span class="tb-lite">or <a href="downloads/Beam-Quick-Check-Lite-FREE.xlsx" download>grab the Free Lite .xlsx</a></span>
+  </div>
+</aside>
+
 <main class="wrap" id="calculator">
   <nav class="calc-links" aria-label="Beam calculators"><a href="index.html">All beam types</a> <a href="simply-supported-beam-calculator.html">Simply supported beam</a> <a href="cantilever-beam-calculator.html">Cantilever beam</a> <span class="cur" aria-current="page">Continuous beam</span> <a href="column-buckling-calculator.html">Column buckling</a> <a href="section-properties.html">Section properties</a></nav>
   <section class="card sheet-head" id="sheetHead" aria-label="Calc sheet header">
@@ -217,34 +225,58 @@
   </section>
 
   <section class="card" id="toolkit">
-    <div class="split">
+    <h2>Need Auditable Project Files? Upgrade to the 10-Sheet Excel Toolkit ($14)</h2>
+    <p>The web calculators stay free. The Excel toolkit is the same analysis as an unlocked workbook you can save in a project folder, check formula by formula, and use offline.</p>
+    <div class="cmp-scroll">
+      <table class="cmp" aria-label="Free Web Tool vs. $14 Excel Toolkit (v1.2)">
+        <thead><tr><th scope="col">Feature</th><th scope="col">Free Web Tool</th><th scope="col" class="pro">$14 Excel Toolkit (v1.2)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Beam, column and section calculators (CSA S16-19 + AISC 360-22)</th><td><span class="yes">Yes</span></td><td class="pro"><span class="yes">Yes</span> (10 sheets)</td></tr>
+          <tr><th scope="row">100% unlocked, auditable Excel formulas (zero VBA)</th><td><span class="no">&mdash;</span></td><td class="pro"><span class="yes">Yes</span> (QA and peer-review ready)</td></tr>
+          <tr><th scope="row">Saveable .xlsx project archives</th><td><span class="no">&mdash;</span> (print / PDF calc sheet only)</td><td class="pro"><span class="yes">Yes</span> (permanent archive)</td></tr>
+          <tr><th scope="row">Works offline / on the jobsite</th><td><span class="no">&mdash;</span> (needs the page loaded in a browser)</td><td class="pro"><span class="yes">Yes</span></td></tr>
+          <tr><th scope="row">10 sheets, including Column Buckling + Section Library</th><td><span class="yes">Yes</span> (separate web pages)</td><td class="pro"><span class="yes">Yes</span> (one workbook)</td></tr>
+          <tr><th scope="row">ASCE 7 LRFD + NBC 2020 load combinations</th><td><span class="no">&mdash;</span></td><td class="pro"><span class="yes">Yes</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tk-grid">
       <div>
-        <h2>Prefer Excel? Get the Beam Quick-Check Toolkit</h2>
-        <p>The same analysis in a transparent spreadsheet you can keep, print and adapt: every formula is visible.</p>
+        <h3>What&rsquo;s inside the 10 sheets</h3>
         <ul class="feat">
           <li>Simply supported beam: full UDL, partial UDL and point load anywhere</li>
           <li>Cantilever and two-span continuous beam (including pattern loading)</li>
           <li>Section properties for rectangles, circles, I-shapes and hollow boxes</li>
           <li><strong>v1.2 Excel toolkit: 10 sheets</strong>, covering beams and column buckling</li>
-          <li>Built-in Section Library: 18 AISC/CISC W-shapes and 10 lumber/LVL sections (SI + US), now with Iy, Sy, rx and ry</li>
+          <li>Built-in Section Library: 18 AISC/CISC W-shapes and 10 lumber/LVL sections (SI + US), with Iy, Sy, rx and ry</li>
           <li>Column Buckling sheet: Euler elastic, CSA S16-19 Cl. 13.3.1 and AISC 360-22 E3 LRFD/ASD checks about the weak or strong axis, with PASS/FAIL</li>
           <li>CSA S16-19, AISC 360-22 LRFD/ASD flexural and shear checks plus deflection-limit checks with PASS/FAIL</li>
           <li>ASCE 7 LRFD and NBC 2020 load combinations</li>
           <li>SI / US unit switch and automatic diagrams</li>
         </ul>
         <p class="cta">
-          <a class="btn" id="buyBtn" href="https://payhip.com/b/hG8ZF" data-checkout="https://payhip.com/b/hG8ZF" target="_blank" rel="noopener">Get the full toolkit – $14</a>
+          <a class="btn" id="buyBtn" href="https://payhip.com/b/hG8ZF" data-checkout="https://payhip.com/b/hG8ZF" target="_blank" rel="noopener">Get the full toolkit &ndash; $14</a>
           <a class="btn ghost" href="downloads/Beam-Quick-Check-Lite-FREE.xlsx" download>Download the free Lite sample</a>
         </p>
-        <p class="hint" id="buyNote">Secure checkout via Payhip (PayPal or card). Instant download after purchase.</p>
+        <p class="hint" id="buyNote">Secure checkout via Payhip (PayPal or card). Instant download after purchase. Verified: 363/363 LibreOffice formula checks, 0 errors.</p>
       </div>
-      <div class="preview"><img src="img/preview-simple-beam.png" alt="Simple Beam sheet of the Beam Quick-Check Toolkit showing inputs, results and diagrams" loading="lazy"></div>
+    </div>
+    <div class="preview-strip">
+      <figure>
+        <a href="img/workbook-v1.1-simple-beam-code-check.png" target="_blank" rel="noopener"><img src="img/workbook-v1.1-simple-beam-code-check.png" width="1460" height="1787" alt="Simple Beam sheet of the Excel toolkit with inputs, results, moment, shear and deflection charts, and a code check table ending in PASS" loading="lazy"></a>
+        <figcaption>Simple Beam sheet: inputs, results, diagrams and code check PASS/FAIL</figcaption>
+      </figure>
+      <figure>
+        <a href="img/workbook-v1.1-section-library.png" target="_blank" rel="noopener"><img src="img/workbook-v1.1-section-library.png" width="1560" height="787" alt="Section Library sheet of the Excel toolkit listing 18 W-shapes and 10 lumber and LVL sections in SI and US units" loading="lazy"></a>
+        <figcaption>Section Library: 28 W-shape and lumber/LVL sections, SI + US</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="card study-system" id="studySystem">
     <h2>Studying for the FE Civil exam?</h2>
-    <p>Try our <a href="https://west-clef-f05.notion.site/FE-Civil-Structural-Study-System-440840274dca818e9608ff9b253f2866" target="_blank" rel="noopener">FE Civil &amp; Structural Study System (Notion)</a>: a free Notion template with coursework and exam tracking, 8 worked-example study guides, a mistake log and an FE Civil readiness tracker. Duplicate it into your own workspace.</p>
+    <p><a href="https://payhip.com/b/dPfJD" target="_blank" rel="noopener"><strong>FE Civil &amp; Structural Study System &mdash; $9</strong></a>: Notion workspace + 8 worked-example study guides + 9 CSV templates, instant download.</p>
+    <p class="cta"><a class="btn" id="studyBuyBtn" href="https://payhip.com/b/dPfJD" target="_blank" rel="noopener">Get the study system &ndash; $9</a></p>
   </section>
   <section class="card" id="faq">
     <h2>FAQ</h2>

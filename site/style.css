@@ -209,3 +209,37 @@ img,svg{max-width:100%}
 .study-system h2{font-size:1.1rem;margin-top:0}
 .study-system p{margin-bottom:0}
 .study-system a{overflow-wrap:anywhere}
+
+/* v1.2.2: conversion fixes - above-the-fold toolkit bar, comparison table, workbook previews, paid study system */
+.toolkit-bar{background:#fffbeb;border-bottom:1px solid #f1e2b8;color:#1c2530;font-size:14px}
+.tb-inner{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding-top:9px;padding-bottom:9px}
+.tb-text{font-weight:600;color:var(--navy)}
+.tb-buy{font-weight:800;color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+.tb-buy:hover{color:var(--steel)}
+.tb-lite{color:var(--muted)}
+.tb-lite a{color:var(--steel);font-weight:600}
+.cmp-scroll{overflow-x:auto;max-width:100%;margin:12px 0 6px}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);text-align:left;padding:8px 10px;vertical-align:top}
+table.cmp thead th{background:#f8fbff;color:var(--navy);font-size:13px}
+table.cmp tbody th{font-weight:600;color:#1c2530}
+table.cmp td{white-space:nowrap}
+table.cmp .pro{background:#f3f8ff}
+table.cmp thead th.pro{background:#e3eefc}
+table.cmp .yes{color:#15803d;font-weight:800}
+table.cmp .no{color:#94a3b8;font-weight:700}
+.tk-grid{margin-top:14px}
+.tk-grid h3{margin-top:0}
+.preview-strip{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:start;margin-top:16px}
+.preview-strip figure{margin:0}
+.preview-strip img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.preview-strip figcaption{font-size:12px;color:var(--muted);margin-top:6px;text-align:center}
+.study-system .cta{margin:10px 0 0}
+@media (max-width:700px){.preview-strip{grid-template-columns:1fr}}
+@media screen and (max-width:640px){
+  table.cmp{font-size:13px}
+  table.cmp th,table.cmp td{padding:7px 6px}
+  table.cmp td{white-space:normal}
+  table.cmp td:nth-child(2),table.cmp td:nth-child(3){min-width:78px}
+}
+@media print{.toolkit-bar{display:none!important}}
