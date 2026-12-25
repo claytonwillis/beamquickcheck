@@ -93,7 +93,7 @@ table.cc-table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px
 @media print{
   @page{size:letter;margin:10mm}
   html,body{background:#fff!important;font-size:10px;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .top,.hero,.calc-links,nav,#toolkit,#faq,#formulas,#example,#more,footer,.sheet-head,.print-btn,.hint:not(.cc-note),#buyBtn{display:none!important}
+  .top,.hero,.calc-links,nav,#toolkit,#faq,#formulas,#example,#more,footer,#studySystem,.sheet-head,.print-btn,.hint:not(.cc-note),#buyBtn{display:none!important}
   .wrap{max-width:none;padding:0}
   main.wrap{padding:0}
   .print-head{display:block!important;border:1.5px solid #1f3a5f;border-radius:4px;padding:4px 8px;margin:0 0 6px}
@@ -203,3 +203,9 @@ img,svg{max-width:100%}
 
 
 .tool-page [hidden]{display:none!important}
+
+/* v1.2.1: cross-link card to the FE Civil & Structural Study System */
+.study-system{background:#f8fafc}
+.study-system h2{font-size:1.1rem;margin-top:0}
+.study-system p{margin-bottom:0}
+.study-system a{overflow-wrap:anywhere}
