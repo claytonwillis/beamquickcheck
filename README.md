@@ -6,6 +6,10 @@
 
 **Full Excel toolkit (US$14):** https://payhip.com/b/hG8ZF
 
+**FE Civil & Structural Study System (US$9):** https://payhip.com/b/dPfJD
+
+**Complete Structural & FE Bundle (US$19 — save $4):** https://payhip.com/b/SlzZ3
+
 BeamQuickCheck is a free online structural quick-check suite for civil and structural engineering students and junior engineers. It computes beam reactions, shear, moment and deflection diagrams, CSA S16-19 / AISC 360-22 beam and column buckling checks, and standard W-shape & lumber section properties in SI or US units — with 1-click printable PDF calc sheets.
 
 ## Pages
